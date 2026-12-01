@@ -13,6 +13,8 @@
 
 Прототип реализован в виде статического веб-сайта и размещён в репозитории проекта.
 
+*   **Локальная версия:** Файл `src/site_prototype.html` (открыть в браузере).
+*   **Онлайн-версия:** [Открыть прототип «На Ходу»](https://arcrusaderus.github.io/team-NaXodu-project/practical-works/practical-work-06/src/site_prototype.html)
 ---
 
 ### 2. Перечень реализованных функций
