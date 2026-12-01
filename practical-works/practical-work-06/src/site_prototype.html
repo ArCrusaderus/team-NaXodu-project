@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>На ходу — подбор игр</title>
+<style>
+:root{--ac:#3565D8;--tx:#262B36;--mu:#6f7788;--bg:#fff;--bg2:#F6F7FB;--ln:#d9dde7;--sel:#E9EFFD;--on:#fff;--wr:#fff7e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ac:#7d9cf2;--tx:#e6e9f0;--mu:#9aa3b5;--bg:#171a21;--bg2:#1f232c;--ln:#323847;--sel:#25304d;--on:#0f1522;--wr:#33301f}}
+:root[data-theme="dark"]{--ac:#7d9cf2;--tx:#e6e9f0;--mu:#9aa3b5;--bg:#171a21;--bg2:#1f232c;--ln:#323847;--sel:#25304d;--on:#0f1522;--wr:#33301f}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Arial,Helvetica,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg2)}
+button,input,select{font:inherit;color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg2);border-bottom:1px solid var(--ln)}
+.bar{max-width:1100px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;letter-spacing:.5px;color:var(--tx);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:8px}nav a{padding:6px 16px;border-radius:8px;border:1px solid transparent;color:var(--tx);text-decoration:none}
+nav a.on{background:var(--sel);border-color:var(--ac);color:var(--ac);font-weight:700}
+main{max-width:1100px;margin:auto;padding:24px 20px 60px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:19px;margin:28px 0 12px}h3{font-size:15px;margin:0}
+.mu{color:var(--mu)}.ac{color:var(--ac)}.c{text-align:center}.sp{margin-left:auto}a{color:var(--ac)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--ac);color:var(--on);border:1px solid var(--ac);border-radius:8px;padding:10px 18px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.btn.o{background:var(--bg);color:var(--ac)}.btn.s{padding:6px 12px;font-size:13px}
+.btn:hover{filter:brightness(.93)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.card{border:1px solid var(--ln);border-radius:12px;padding:16px;background:var(--bg2)}
+.big{display:grid;grid-template-columns:minmax(160px,300px) 1fr;gap:24px;align-items:center;border-radius:20px;padding:22px}
+.cv{background:var(--bg);border:1px solid var(--ln);border-radius:12px;display:grid;place-items:center;font-size:72px;aspect-ratio:4/3}
+.cv.wide{aspect-ratio:16/9;font-size:56px}.cv.big{aspect-ratio:1;font-size:110px}
+.cvs{width:52px;height:52px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:26px;flex:none}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:30px 0}
+.eb{color:var(--ac);font-weight:700;font-size:13px;text-transform:uppercase}
+.ph{border:1px solid var(--ln);border-radius:12px;background:var(--bg2);aspect-ratio:1;display:grid;place-items:center;font-size:120px}
+.moods{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.chip{border:1px solid var(--ln);background:var(--bg2);border-radius:8px;padding:8px 18px;cursor:pointer;display:inline-block}
+.chip.on{background:var(--sel);border-color:var(--ac);color:var(--ac);font-weight:700}
+.badge{display:inline-block;border-radius:8px;padding:7px 14px;font-weight:700;border:1px solid var(--ln)}
+.badge.ok{background:var(--sel);border-color:var(--ac);color:var(--ac)}.badge.no{border-color:#c0392b;color:#c0392b}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.grid3{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.cols{display:grid;gap:14px;grid-template-columns:1fr 1fr;align-items:start}
+.g2{display:grid;grid-template-columns:minmax(160px,380px) 1fr;gap:32px}
+.sw{appearance:none;width:44px;height:24px;border-radius:12px;background:var(--ln);position:relative;cursor:pointer;border:0;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.sw[aria-pressed=true]{background:var(--ac)}.sw[aria-pressed=true]::after{left:23px}
+.th,.tr{display:grid;grid-template-columns:1fr 140px 120px 90px;gap:12px;align-items:center;padding:12px 16px;border:1px solid var(--ln);border-radius:10px;margin-top:8px;background:var(--bg)}
+.th{background:var(--bg2);color:var(--mu);font-size:12px;font-weight:700;text-transform:uppercase}
+.lnk{background:none;border:0;color:var(--ac);cursor:pointer;text-align:left}
+.av{width:56px;height:56px;border-radius:12px;background:var(--sel);display:grid;place-items:center;font-size:26px;flex:none}
+.stars{display:flex;gap:6px;margin:8px 0 18px}.star{background:none;border:0;font-size:36px;cursor:pointer;color:var(--ln);padding:0 4px}.star.on{color:var(--ac)}
+.warn{background:var(--wr);border-color:#e0b84a}
+input[type=text],select{border:1px solid var(--ln);background:var(--bg);border-radius:8px;padding:8px 10px}select{max-width:60%}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90%}
+#toast.show{opacity:1}
+@media(max-width:760px){.hero,.big,.g2,.cols{grid-template-columns:1fr}.th{display:none}.tr{grid-template-columns:1fr 1fr}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="#pick">НА ХОДУ</a><nav id="nav"></nav><div id="authbar"></div></div></header>
+<main id="app"></main>
+<div id="toast" role="status"></div>
+<script>
+const MO=["Расслабиться","Испытать себя","Сюжет","Компания"];
+const CP=[[0,"Не указано"],[1,"Начальный"],[2,"Средний"],[3,"Мощный"]],RM=[[0,"Не указано"],[4,"4 ГБ"],[8,"8 ГБ"],[16,"16 ГБ"],[32,"32 ГБ"]];
+const rub=n=>n?n.toLocaleString("ru-RU")+" ₽":"Бесплатно";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const F1=[1,1,1.1,1.1,1.25,1.25,1],F2=[1.1,1.1,1,1,1,1,1];
+const G=[
+{id:1,n:"Stardew Valley",e:"🌾",g:"Симулятор фермы",pl:"PC",p:480,h:50,co:"локальный и онлайн",mtx:0,age:6,m:["Расслабиться","Компания"],t:["ферма","спокойная"],rq:[1,1,4]},
+{id:2,n:"Hades",e:"⚔️",g:"Экшен-рогалик",pl:"PC",p:1299,h:22,co:"",mtx:0,age:16,m:["Испытать себя","Сюжет"],t:["экшен","рогалик"],rq:[2,2,8]},
+{id:3,n:"Portal 2",e:"🌀",g:"Головоломка",pl:"PC",p:399,h:9,co:"локальный и онлайн",mtx:0,age:12,m:["Сюжет","Компания","Расслабиться"],t:["головоломка","сюжет"],rq:[1,1,4]},
+{id:4,n:"It Takes Two",e:"🤝",g:"Кооперативное приключение",pl:"PC",p:1999,h:14,co:"локальный и онлайн",mtx:0,age:12,m:["Компания","Сюжет"],t:["кооператив","сюжет"],rq:[2,2,8]},
+{id:5,n:"Celeste",e:"🏔️",g:"Платформер",pl:"PC",p:699,h:8,co:"",mtx:0,age:12,m:["Испытать себя","Сюжет"],t:["платформер","сложная"],rq:[1,1,4]},
+{id:6,n:"Disco Elysium",e:"🕵️",g:"RPG",pl:"PC",p:1799,h:25,co:"",mtx:0,age:18,m:["Сюжет"],t:["rpg","сюжет"],rq:[2,1,8]},
+{id:7,n:"Dark Souls III",e:"🗡️",g:"Экшен-RPG",pl:"PC",p:2499,h:45,co:"онлайн",mtx:0,age:16,m:["Испытать себя"],t:["экшен","сложная","rpg"],rq:[3,3,16]},
+{id:8,n:"Overcooked! 2",e:"🍳",g:"Аркада",pl:"PC",p:899,h:10,co:"локальный и онлайн",mtx:0,age:6,m:["Компания","Расслабиться"],t:["кооператив","аркада"],rq:[1,1,4],nw:1},
+{id:9,n:"Terraria",e:"🧱",g:"Песочница",pl:"PC",p:349,h:60,co:"локальный и онлайн",mtx:0,age:12,m:["Расслабиться","Компания"],t:["песочница","кооператив","спокойная"],rq:[1,1,4]},
+{id:10,n:"Rocket League",e:"🚗",g:"Спортивная аркада",pl:"PC",p:0,h:30,co:"локальный и онлайн",mtx:1,age:6,m:["Компания","Испытать себя"],t:["спорт","кооператив"],rq:[2,2,8]},
+{id:11,n:"Sea of Stars",e:"🌊",g:"Ролевая игра",pl:"PC",p:2199,h:30,co:"",mtx:0,age:6,m:["Сюжет","Расслабиться"],t:["rpg","сюжет","спокойная"],rq:[1,1,4],nw:1}
+].map(g=>({...g,hs:(g.id%2?F1:F2).map((k,i)=>i==6?g.p:Math.round(g.p*k/10)*10),st:"Сюжет (демо): здесь показывается синопсис игры «"+g.n+"» со спойлерами. Он скрыт, пока вы сами не решите его открыть."}));
+const S={user:null,guest:false,owned:[],play:{},ach:[],mood:"Расслабиться",f:{co:false,nm:false,kid:false,h:100},newOnly:false,seen:[],dis:[],cur:null,gid:1,taste:{},
+ wish:[{id:1,on:true},{id:5,on:true},{id:7,on:true},{id:10,on:true}],pc:{cpu:0,gpu:0,ram:0},dark:matchMedia("(prefers-color-scheme: dark)").matches,rated:[],stars:0,more:1,spoil:false,editName:false};
+const PK=["user","guest","owned","play","ach","wish","pc","taste","dark","rated"];
+try{Object.assign(S,JSON.parse(localStorage.getItem("nh")||"{}"))}catch(e){}
+const persist=()=>{try{localStorage.setItem("nh",JSON.stringify(Object.fromEntries(PK.map(k=>[k,S[k]]))))}catch(e){}};
+const $=s=>document.querySelector(s);
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2600)};
+const tg=g=>g.t.concat(g.g);
+const learn=(g,w)=>tg(g).forEach(t=>S.taste[t]=(S.taste[t]||0)+w);
+const score=g=>tg(g).reduce((s,t)=>s+(S.taste[t]||0),0)+(g.m.includes(S.mood)?2:0);
+const queue=()=>G.filter(g=>!S.owned.includes(g.id)&&!S.dis.includes(g.id)&&(!S.mood||g.m.includes(S.mood))&&(!S.f.co||g.co)&&(!S.f.nm||!g.mtx)&&(!S.f.kid||g.age<=12)&&g.h<=S.f.h&&(!S.newOnly||g.nw)).sort((a,b)=>score(b)-score(a));
+const compat=g=>{const p=S.pc;if(!p.cpu||!p.gpu||!p.ram)return"unk";return p.cpu>=g.rq[0]&&p.gpu>=g.rq[1]&&p.ram>=g.rq[2]?"ok":"no"};
+const sim=g=>G.filter(x=>x.id!=g.id).map(x=>[x,x.t.filter(t=>g.t.includes(t)).length*2+x.m.filter(m=>g.m.includes(m)).length+(x.g==g.g?1:0)]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(a=>a[0]);
+const wAdd=(id,on)=>{const w=S.wish.find(x=>x.id==id);if(w){if(on)w.on=true}else S.wish.push({id,on})};
+const V={
+start:()=>`<section class="hero"><div><p class="eb">Добро пожаловать в сервис</p><h1>Найди игру,<br>в которую захочется играть</h1><p class="mu">Подбор компьютерных игр по настроению, предпочтениям и возможностям твоего ПК.</p>
+<div class="row"><button class="btn" data-login="Steam">Войти через Steam</button><button class="btn o" data-login="Epic Games">Войти через Epic Games</button></div><p class="mu" style="margin:10px 0">Или</p><button class="btn o" data-guest>Продолжить без входа</button></div><div><div class="ph">🎮</div><p class="mu c">Гостевой режим доступен без регистрации</p></div></section>`,
+pick:()=>{const l=queue().filter(g=>!S.seen.includes(g.id)),g=l.find(x=>x.id==S.cur)||l[0],n=[S.f.co,S.f.nm,S.f.kid,S.f.h<100].filter(Boolean).length;
+return `<h1>Какое у тебя настроение?</h1><p class="mu">Выбери вариант — мы покажем игру, которая подходит под твой запрос.</p>
+<div class="moods">${MO.map(m=>`<button class="chip ${S.mood==m?"on":""}" data-mood="${m}" aria-pressed="${S.mood==m}">${S.mood==m?"✓ ":""}${m}</button>`).join("")}</div>
+${g?`<article class="card big" style="margin:20px auto;max-width:920px"><div class="cv">${g.e}</div><div><h2 style="margin-top:0"><a href="#game" data-open="${g.id}">${g.n}</a></h2><p class="mu">${g.g} • ${rub(g.p)} • ${g.pl}</p><p>В среднем ${g.h} ч. Возраст ${g.age}+${g.co?". Кооператив: "+g.co:""}.</p><div class="row"><button class="btn o" data-no="${g.id}">Не подходит</button><button class="btn" data-yes="${g.id}">Нравится</button></div></div></article>`
+:`<div class="card c" style="margin:20px auto;max-width:920px"><p>Подходящие игры закончились. Смените настроение или сбросьте фильтры.</p><button class="btn o" data-reset>Сбросить фильтры</button></div>`}
+<div class="row" style="max-width:920px;margin:auto"><button class="btn o" data-rand>Случайная игра</button><button class="btn ${S.newOnly?"":"o"}" data-new aria-pressed="${S.newOnly}">Новинки недели</button><button class="btn o sp" data-fil>Фильтры${n?" ("+n+")":""}</button></div>`},
+results:()=>{const l=queue().slice(0,3);return `<h1>Твои рекомендации</h1><p class="mu">Игры, подобранные по твоим предпочтениям и оценкам.</p>${l.length?`<div class="grid3">${l.map(g=>`<article class="card"><div class="cv wide">${g.e}</div><h3 style="margin-top:12px">${g.n}</h3><p class="mu">${g.g} • ${rub(g.p)}</p><div class="row"><button class="btn o s" data-open="${g.id}">Открыть карточку</button><button class="btn o s" data-w="${g.id}" data-on="0">${S.wish.some(w=>w.id==g.id)?"В желаемом ✓":"В желаемое"}</button></div></article>`).join("")}</div>`:`<div class="card c"><p>Нет подходящих игр. Смените настроение или фильтры.</p></div>`}<div class="row" style="margin-top:20px"><a class="btn" href="#pick">Продолжить подбор</a></div>`},
+game:()=>{const g=G.find(x=>x.id==S.gid)||G[0],c=compat(g),w=S.wish.find(x=>x.id==g.id),h=g.hs,mx=Math.max(...h),mn=Math.min(...h),pts=h.map((v,i)=>(10+i*280/(h.length-1)).toFixed(0)+","+(mx==mn?50:70-(v-mn)/(mx-mn)*50).toFixed(0)).join(" ");
+return `<p><a href="#pick">← Назад к подбору</a></p><div class="g2"><div class="cv big">${g.e}</div><div><h1>${g.n}</h1>
+<div class="badge ${c}">${c=="ok"?"✓ Совместимость с ПК":c=="no"?"✕ Ваш ПК не подходит":"Укажите характеристики ПК в профиле"}</div>
+<div class="row" style="margin:14px 0"><span class="chip">Время прохождения: ${g.h} ч</span><span class="chip">Кооператив: ${g.co||"нет"}</span><span class="chip">Возраст: ${g.age}+</span><span class="chip">Микротранзакции: ${g.mtx?"есть":"нет"}</span></div>
+<h3>История цен</h3><div class="card" style="margin-top:8px"><svg viewBox="0 0 300 90" width="100%" role="img" aria-label="График цены"><polyline fill="none" stroke="var(--ac)" stroke-width="2.5" points="${pts}"/></svg><span class="mu">Сейчас: ${rub(g.p)}</span></div>
+<div class="row" style="margin-top:14px"><button class="btn" data-w="${g.id}" data-on="1">${w&&w.on?"✓ Слежу за ценой":"Следить за ценой"}</button><button class="btn o" data-spoil>${S.spoil?"Скрыть сюжет":"Показать сюжет"}</button><button class="btn o" data-w="${g.id}" data-on="0">${w?"В желаемом ✓":"В желаемое"}</button></div>
+${S.spoil?`<div class="card warn" style="margin-top:14px"><b>⚠ Внимание, спойлеры!</b><p>${g.st}</p></div>`:`<p class="mu">Описание сюжета скрыто, чтобы не испортить впечатление.</p>`}</div></div>
+<h2>Похожие альтернативы</h2><div class="grid">${sim(g).map(x=>`<a class="card row" href="#game" data-open="${x.id}" style="text-decoration:none;color:inherit"><div class="cvs">${x.e}</div><b>${x.n}</b></a>`).join("")}</div>`},
+wish:()=>`<h1>Желаемое</h1><p class="mu">Сохранённые игры и уведомления об изменении цены.</p><div class="row" style="margin:10px 0"><button class="btn o s" data-prices>Обновить цены (демо)</button></div>
+${S.wish.length?`<div class="th"><span>Игра</span><span>Текущая цена</span><span>Уведомления</span><span></span></div>${S.wish.map(w=>{const g=G.find(x=>x.id==w.id),d=g.hs[g.hs.length-1]<g.hs[g.hs.length-2];return `<div class="tr"><div class="row"><div class="cvs">${g.e}</div><div><a href="#game" data-open="${g.id}"><b>${g.n}</b></a><br><small class="${d?"ac":"mu"}">${d?"Цена снизилась":"Без изменений"}</small></div></div><b>${rub(g.p)}</b><button class="sw" data-tw="${g.id}" aria-pressed="${w.on}" aria-label="Уведомления: ${g.n}"></button><button class="lnk" data-rm="${g.id}">Удалить</button></div>`}).join("")}`:`<div class="card c"><p>Список пуст. Добавьте игру из подбора.</p><a class="btn" href="#pick">К подбору</a></div>`}`,
+filters:()=>`<h1>Фильтры</h1><p class="mu">Уточни параметры, чтобы рекомендации лучше соответствовали твоим предпочтениям.</p><h2>Дополнительные параметры</h2>
+<div class="cols">${[["co","Кооператив"],["nm","Без микротранзакций"],["kid","Детский режим"]].map(([k,n])=>`<div class="card row"><b>${n}</b><button class="sw sp" data-sf="${k}" aria-pressed="${S.f[k]}" aria-label="${n}"></button></div>`).join("")}</div>
+${S.f.kid?`<p class="mu">Детский режим показывает только игры с возрастным рейтингом до 12+.</p>`:""}
+<h3 style="margin-top:26px">Максимальное время прохождения</h3><p class="mu" id="hv">${S.f.h>=100?"Без ограничения":"До "+S.f.h+" ч"}</p><input type="range" min="5" max="100" step="5" value="${S.f.h}" data-h style="width:100%;accent-color:var(--ac)" aria-label="Максимальное время прохождения">
+<div class="row" style="justify-content:flex-end;margin-top:24px"><button class="btn o" data-reset>Сбросить</button><button class="btn" data-apply>Применить</button></div>`,
+profile:()=>{const u=S.user;return `<h1>Профиль и настройки</h1><p class="mu">Управление аккаунтом, характеристиками компьютера и параметрами сервиса.</p>
+<div class="card row"><div class="av">${u?"🎮":"?"}</div><div><h3>${u?esc(u.name):"Гость"}</h3><span class="mu">${u?"Подключённый аккаунт: "+esc(u.plat):"Аккаунт не подключён"}</span></div><div class="sp row">${u?`<button class="btn o s" data-edit>Изменить данные</button><button class="btn o s" data-out>Выйти</button>`:`<button class="btn s" data-login="Steam">Steam</button><button class="btn o s" data-login="Epic Games">Epic Games</button>`}</div></div>
+${S.editName&&u?`<form data-nm class="card row" style="margin-top:10px"><input type="text" name="n" value="${esc(u.name)}" aria-label="Имя пользователя"><button class="btn s">Сохранить</button></form>`:""}
+<div class="cols"><section><h2>Достижения</h2><div class="card">${u&&S.ach.length?S.ach.map(a=>`<p style="margin:4px 0">🏆 ${esc(a)}</p>`).join("")+`<p class="mu">Библиотека: ${S.owned.length} игр импортировано</p>`:`<p class="mu">Синхронизированный прогресс из игровой платформы появится после входа через Steam или Epic Games.</p>`}</div></section>
+<section><h2>Характеристики ПК</h2><div style="display:grid;gap:8px">${[["cpu","Процессор",CP],["gpu","Видеокарта",CP],["ram","Оперативная память",RM]].map(([k,n,o])=>`<label class="card row"><span>${n}</span><select class="sp" data-pc="${k}">${o.map(([v,t])=>`<option value="${v}" ${S.pc[k]==v?"selected":""}>${t}</option>`).join("")}</select></label>`).join("")}</div></section></div>
+<h2>Настройки</h2><div class="cols"><div class="card row"><b>Тёмная тема</b><button class="sw sp" data-dark aria-pressed="${S.dark}" aria-label="Тёмная тема"></button></div><button class="btn o" data-rate style="padding:18px">Оценить пройденную игру</button></div>`},
+rate:()=>{const g=G.find(x=>S.owned.includes(x.id)&&(S.play[x.id]||0)>=2&&!S.rated.includes(x.id));
+return `<h1>Оцени игру</h1><p class="mu">Оценка появляется после двух часов игрового времени и помогает улучшить рекомендации.</p>${!g?`<div class="card c"><p>Пока нечего оценивать. Подключите Steam или Epic Games и наиграйте в игру хотя бы 2 часа.</p><a class="btn" href="#profile">В профиль</a></div>`:
+`<div class="card big"><div class="cv">${g.e}</div><div><h2 style="margin-top:0">${g.n}</h2><p class="mu">Вы играли ${S.play[g.id]} ч</p><h3>Насколько тебе понравилась игра?</h3><div class="stars">${[1,2,3,4,5].map(i=>`<button class="star ${i<=S.stars?"on":""}" data-star="${i}" aria-label="Оценка ${i} из 5">★</button>`).join("")}</div><h3 style="margin-bottom:8px">Что учитывать в дальнейших рекомендациях?</h3><div class="row">${[[1,"Больше похожих игр"],[0,"Меньше таких игр"]].map(([v,t])=>`<button class="chip ${S.more==v?"on":""}" data-more="${v}">${S.more==v?"✓ ":""}${t}</button>`).join("")}</div></div></div><div class="row" style="justify-content:flex-end;margin-top:20px"><button class="btn" data-send="${g.id}">Отправить оценку</button></div>`}`}
+};
+const go=h=>{if(location.hash=="#"+h)route();else location.hash=h};
+function route(){let h=location.hash.slice(1);if(!V[h])h=(S.user||S.guest)?"pick":"start";
+ document.documentElement.dataset.theme=S.dark?"dark":"light";
+ const act=["pick","game","filters","results","rate"].includes(h)?"pick":h;
+ $("#nav").innerHTML=[["pick","Подбор"],["wish","Желаемое"],["profile","Профиль"]].map(([k,n])=>`<a href="#${k}" class="${k==act?"on":""}">${n}</a>`).join("");
+ $("#authbar").innerHTML=S.user?`<a class="btn o s" href="#profile">${esc(S.user.name)}</a>`:`<a class="btn o s" href="#start">Войти</a>`;
+ $("#app").innerHTML=V[h]();scrollTo(0,0);persist()}
+function re(){const h=location.hash.slice(1),y=scrollY;document.documentElement.dataset.theme=S.dark?"dark":"light";$("#app").innerHTML=V[V[h]?h:"pick"]();scrollTo(0,y);persist()}
+addEventListener("hashchange",route);
+const fresh=()=>{S.seen=[];S.cur=null};
+document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;const d=t.dataset,gm=i=>G.find(x=>x.id==i);
+ if(d.login){S.user={name:"Игрок "+d.login,plat:d.login};S.guest=false;const st=d.login=="Steam";S.owned=st?[2,5]:[3,8];S.play=st?{2:14,5:1.5}:{3:6,8:1};S.ach=["Первая победа","Исследователь","Марафонец: 10 часов в одной игре"];fresh();toast("Аккаунт подключён: библиотека и достижения импортированы");return go("pick")}
+ if("guest"in d){S.guest=true;return go("pick")}
+ if("out"in d){S.user=null;S.guest=false;S.owned=[];S.play={};S.ach=[];fresh();return go("start")}
+ if("edit"in d){S.editName=!S.editName;return re()}
+ if(d.mood){S.mood=d.mood;fresh();return re()}
+ if(d.yes){learn(gm(d.yes),1);S.seen.push(+d.yes);S.cur=null;return go("results")}
+ if(d.no){learn(gm(d.no),-1);S.dis.push(+d.no);S.cur=null;return re()}
+ if("rand"in d){const l=queue().filter(g=>!S.seen.includes(g.id));if(!l.length)return toast("Нет игр под текущие условия");S.cur=l[Math.floor(Math.random()*l.length)].id;return re()}
+ if("new"in d){S.newOnly=!S.newOnly;fresh();return re()}
+ if("fil"in d)return go("filters");
+ if(d.open!=null){e.preventDefault();S.gid=+d.open;S.spoil=false;return go("game")}
+ if(d.w){wAdd(+d.w,d.on==="1");toast(d.on==="1"?"Следим за ценой: придёт уведомление":"Добавлено в желаемое");return re()}
+ if("spoil"in d){S.spoil=!S.spoil;return re()}
+ if(d.tw){const w=S.wish.find(x=>x.id==d.tw);w.on=!w.on;return re()}
+ if(d.rm){S.wish=S.wish.filter(x=>x.id!=d.rm);return re()}
+ if("prices"in d){const l=S.wish.filter(w=>gm(w.id).p>0);if(!l.length)return toast("Нет игр с платной ценой");const w=l[Math.floor(Math.random()*l.length)],g=gm(w.id);g.p=Math.round(g.p*.9/10)*10;g.hs.push(g.p);toast(w.on?"Цена снизилась: "+g.n+" — теперь "+rub(g.p):"Цена на «"+g.n+"» изменилась (уведомления выключены)");return re()}
+ if(d.sf){S.f[d.sf]=!S.f[d.sf];fresh();return re()}
+ if("reset"in d){S.f={co:false,nm:false,kid:false,h:100};fresh();return re()}
+ if("apply"in d){fresh();return go("pick")}
+ if("dark"in d){S.dark=!S.dark;return re()}
+ if("rate"in d)return go("rate");
+ if(d.star){S.stars=+d.star;return re()}
+ if(d.more!=null){S.more=+d.more;return re()}
+ if(d.send){if(!S.stars)return toast("Сначала поставьте оценку");learn(gm(d.send),(S.more?1:-1)*S.stars/2);S.rated.push(+d.send);S.stars=0;S.more=1;toast("Оценка отправлена — рекомендации обновлены");return go("pick")}});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.pc){S.pc[t.dataset.pc]=+t.value;persist()}});
+document.addEventListener("input",e=>{const t=e.target;if("h"in t.dataset){S.f.h=+t.value;fresh();$("#hv").textContent=S.f.h>=100?"Без ограничения":"До "+S.f.h+" ч"}});
+document.addEventListener("submit",e=>{e.preventDefault();const f=e.target;if("nm"in f.dataset){const n=f.elements.n.value.trim();if(n)S.user.name=n;S.editName=false;re()}});
+route();
+</script>
+</body>
+</html>
