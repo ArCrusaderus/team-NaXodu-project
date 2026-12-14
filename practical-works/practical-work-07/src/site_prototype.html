@@ -5,62 +5,461 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>На ходу — подбор игр</title>
 <style>
-:root{--ac:#3565D8;--tx:#262B36;--mu:#6f7788;--bg:#fff;--bg2:#F6F7FB;--ln:#d9dde7;--sel:#E9EFFD;--on:#fff;--wr:#fff7e0;--ok:#2ecc71;--err:#c0392b}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ac:#7d9cf2;--tx:#e6e9f0;--mu:#9aa3b5;--bg:#171a21;--bg2:#1f232c;--ln:#323847;--sel:#25304d;--on:#0f1522;--wr:#33301f}}
-:root[data-theme="dark"]{--ac:#7d9cf2;--tx:#e6e9f0;--mu:#9aa3b5;--bg:#171a21;--bg2:#1f232c;--ln:#323847;--sel:#25304d;--on:#0f1522;--wr:#33301f}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Arial,Helvetica,sans-serif;transition:background .3s,color .3s}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg2)}
-button,input,select{font:inherit;color:inherit}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg2);border-bottom:1px solid var(--ln)}
-.bar{max-width:1100px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:20px;letter-spacing:.5px;color:var(--tx);text-decoration:none;margin-right:auto}
-nav{display:flex;gap:8px}nav a{padding:6px 16px;border-radius:8px;border:1px solid transparent;color:var(--tx);text-decoration:none}
-nav a.on{background:var(--sel);border-color:var(--ac);color:var(--ac);font-weight:700}
-main{max-width:1100px;margin:auto;padding:24px 20px 60px}
-h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:19px;margin:28px 0 12px}h3{font-size:15px;margin:0}
-.mu{color:var(--mu)}.ac{color:var(--ac)}.c{text-align:center}.sp{margin-left:auto}a{color:var(--ac)}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.btn{display:inline-block;background:var(--ac);color:var(--on);border:1px solid var(--ac);border-radius:8px;padding:10px 18px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
-.btn.o{background:var(--bg);color:var(--ac)}.btn.s{padding:6px 12px;font-size:13px}
-.btn:hover{filter:brightness(.93)}
-:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.card{border:1px solid var(--ln);border-radius:12px;padding:16px;background:var(--bg2)}
-.big{display:grid;grid-template-columns:minmax(160px,300px) 1fr;gap:24px;align-items:center;border-radius:20px;padding:22px}
-.cv{background:var(--bg);border:1px solid var(--ln);border-radius:12px;display:grid;place-items:center;font-size:72px;aspect-ratio:4/3;position:relative;overflow:hidden}
-.cv.wide{aspect-ratio:16/9;font-size:56px}.cv.big{aspect-ratio:1;font-size:110px}
-.cvs{width:52px;height:52px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:26px;flex:none}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:30px 0}
-.eb{color:var(--ac);font-weight:700;font-size:13px;text-transform:uppercase}
-.ph{border:1px solid var(--ln);border-radius:12px;background:var(--bg2);aspect-ratio:1;display:grid;place-items:center;font-size:120px}
-.moods{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
-.chip{border:1px solid var(--ln);background:var(--bg2);border-radius:8px;padding:8px 18px;cursor:pointer;display:inline-block}
-.chip.on{background:var(--sel);border-color:var(--ac);color:var(--ac);font-weight:700}
-.badge{display:inline-block;border-radius:8px;padding:7px 14px;font-weight:700;border:1px solid var(--ln)}
-.badge.ok{background:var(--sel);border-color:var(--ac);color:var(--ac)}.badge.no{border-color:var(--err);color:var(--err)}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.grid3{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.cols{display:grid;gap:14px;grid-template-columns:1fr 1fr;align-items:start}
-.g2{display:grid;grid-template-columns:minmax(160px,380px) 1fr;gap:32px}
-.sw{appearance:none;width:44px;height:24px;border-radius:12px;background:var(--ln);position:relative;cursor:pointer;border:0;flex:none}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
-.sw[aria-pressed=true]{background:var(--ac)}.sw[aria-pressed=true]::after{left:23px}
-.th,.tr{display:grid;grid-template-columns:1fr 140px 120px 90px;gap:12px;align-items:center;padding:12px 16px;border:1px solid var(--ln);border-radius:10px;margin-top:8px;background:var(--bg)}
-.th{background:var(--bg2);color:var(--mu);font-size:12px;font-weight:700;text-transform:uppercase}
-.lnk{background:none;border:0;color:var(--ac);cursor:pointer;text-align:left}
-.av{width:56px;height:56px;border-radius:12px;background:var(--sel);display:grid;place-items:center;font-size:26px;flex:none}
-.stars{display:flex;gap:6px;margin:8px 0 18px}.star{background:none;border:0;font-size:36px;cursor:pointer;color:var(--ln);padding:0 4px}.star.on{color:var(--ac)}
-.warn{background:var(--wr);border-color:#e0b84a;padding:16px;border-radius:12px;border:1px solid}
-input[type=text],select{border:1px solid var(--ln);background:var(--bg);border-radius:8px;padding:8px 10px}select{max-width:100%}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90%}
-#toast.show{opacity:1}
-.free-tag{position:absolute;top:12px;left:12px;background:var(--ok);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:20px;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
-.lang-tag{position:absolute;top:12px;right:12px;background:var(--ac);color:#fff;font-size:12px;font-weight:800;padding:4px 8px;border-radius:8px;z-index:2}
-.preset-btn{border:2px dashed var(--ln);background:transparent;color:var(--tx)}
-.preset-btn.active{border-style:solid;border-color:var(--ac);background:var(--sel);color:var(--ac)}
-.lib-item{display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid var(--ln)}
-.lib-item:last-child{border-bottom:none}
-.rating-badge{background:var(--wr);color:#b7791f;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:bold}
-@media(max-width:760px){.hero,.big,.g2,.cols{grid-template-columns:1fr}.th{display:none}.tr{grid-template-columns:1fr 1fr}h1{font-size:25px}}
+:root {
+    /* Новая цветовая схема: Cyberpunk / Neon */
+    --ac: #6C5CE7; /* Основной фиолетовый */
+    --ac-glow: rgba(108, 92, 231, 0.4);
+    --neon-blue: #00f2ff;
+    --neon-pink: #ff0055;
+    
+    --tx: #2d3436;
+    --mu: #636e72;
+    --bg: #ffffff;
+    --bg2: #f8f9fa;
+    --ln: #dfe6e9;
+    --sel: #eef2ff;
+    --on: #fff;
+    --wr: #fff3cd;
+    --ok: #00b894;
+    --err: #d63031;
+    
+    /* Glassmorphism variables */
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+@media(prefers-color-scheme:dark) {
+    :root:not([data-theme="light"]) {
+        --ac: #a29bfe;
+        --ac-glow: rgba(162, 155, 254, 0.3);
+        --tx: #dfe6e9;
+        --mu: #b2bec3;
+        --bg: #0f0c29; /* Глубокий космос */
+        --bg2: #1e1b4b;
+        --ln: #302b63;
+        --sel: #24243e;
+        --on: #0f0c29;
+        --wr: #3d3d3d;
+        --ok: #55efc4;
+        --err: #ff7675;
+        
+        --card-bg: rgba(30, 27, 75, 0.7);
+        --glass-border: rgba(255, 255, 255, 0.1);
+    }
+}
+
+:root[data-theme="dark"] {
+    --ac: #a29bfe;
+    --ac-glow: rgba(162, 155, 254, 0.3);
+    --tx: #dfe6e9;
+    --mu: #b2bec3;
+    --bg: #0f0c29;
+    --bg2: #1e1b4b;
+    --ln: #302b63;
+    --sel: #24243e;
+    --on: #0f0c29;
+    --wr: #3d3d3d;
+    --ok: #55efc4;
+    --err: #ff7675;
+    
+    --card-bg: rgba(30, 27, 75, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    background-image: radial-gradient(circle at 10% 20%, rgba(108, 92, 231, 0.1) 0%, transparent 20%),
+                      radial-gradient(circle at 90% 80%, rgba(0, 242, 255, 0.05) 0%, transparent 20%);
+    color: var(--tx);
+    font: 16px/1.6 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    transition: background 0.5s ease, color 0.3s ease;
+    min-height: 100vh;
+}
+
+/* Header with Glass Effect */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(var(--bg2), 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.bar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 24px;
+    letter-spacing: 1px;
+    background: linear-gradient(45deg, var(--ac), var(--neon-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-decoration: none;
+    margin-right: auto;
+    text-transform: uppercase;
+}
+
+nav { display: flex; gap: 8px; }
+nav a {
+    padding: 8px 20px;
+    border-radius: 50px;
+    border: 1px solid transparent;
+    color: var(--mu);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+nav a:hover { color: var(--tx); background: var(--glass-border); }
+nav a.on {
+    background: var(--ac);
+    color: white;
+    box-shadow: 0 0 15px var(--ac-glow);
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 24px 80px;
+}
+
+h1 { font-size: 36px; line-height: 1.2; margin: 0 0 16px; font-weight: 800; }
+h2 { font-size: 22px; margin: 32px 0 16px; color: var(--ac); }
+h3 { font-size: 16px; margin: 0; font-weight: 700; }
+
+.mu { color: var(--mu); }
+.ac { color: var(--ac); }
+.c { text-align: center; }
+.sp { margin-left: auto; }
+a { color: var(--ac); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--ac), #8e44ad);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--ac-glow);
+    filter: brightness(1.1);
+}
+.btn.o {
+    background: transparent;
+    border: 2px solid var(--ln);
+    color: var(--tx);
+    box-shadow: none;
+}
+.btn.o:hover {
+    border-color: var(--ac);
+    color: var(--ac);
+    background: rgba(108, 92, 231, 0.05);
+}
+.btn.s { padding: 8px 16px; font-size: 14px; border-radius: 8px; }
+
+:focus-visible { outline: 2px solid var(--neon-blue); outline-offset: 2px; }
+
+/* Cards with Glassmorphism */
+.card {
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 24px;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    transition: transform 0.3s ease;
+}
+.card:hover { transform: translateY(-5px); }
+
+.big {
+    display: grid;
+    grid-template-columns: minmax(200px, 350px) 1fr;
+    gap: 32px;
+    align-items: center;
+}
+
+.cv {
+    background: linear-gradient(135deg, var(--bg2), var(--ln));
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    font-size: 80px;
+    aspect-ratio: 4/3;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+}
+.cv.wide { aspect-ratio: 16/9; font-size: 60px; }
+.cv.big { aspect-ratio: 1; font-size: 120px; }
+
+.cvs {
+    width: 56px; height: 56px;
+    border-radius: 12px;
+    background: var(--bg);
+    display: grid; place-items: center;
+    font-size: 28px;
+    flex: none;
+    border: 1px solid var(--ln);
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    padding: 60px 0;
+}
+.eb {
+    color: var(--neon-blue);
+    font-weight: 800;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    display: block;
+}
+.ph {
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--ac), var(--neon-pink));
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    font-size: 140px;
+    box-shadow: 0 20px 50px rgba(108, 92, 231, 0.4);
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+.moods { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0; }
+.chip {
+    border: 1px solid var(--ln);
+    background: var(--bg);
+    border-radius: 50px;
+    padding: 10px 24px;
+    cursor: pointer;
+    display: inline-block;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+.chip:hover { border-color: var(--ac); color: var(--ac); }
+.chip.on {
+    background: var(--ac);
+    border-color: var(--ac);
+    color: white;
+    box-shadow: 0 0 15px var(--ac-glow);
+}
+
+.badge {
+    display: inline-block;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-weight: 700;
+    font-size: 13px;
+    border: 1px solid var(--ln);
+}
+.badge.ok { background: rgba(0, 184, 148, 0.1); border-color: var(--ok); color: var(--ok); }
+.badge.no { background: rgba(214, 48, 49, 0.1); border-color: var(--err); color: var(--err); }
+
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.grid3 { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+.cols { display: grid; gap: 24px; grid-template-columns: 1fr 1fr; align-items: start; }
+.g2 { display: grid; grid-template-columns: minmax(200px, 400px) 1fr; gap: 40px; }
+
+/* Toggle Switch */
+.sw {
+    appearance: none;
+    width: 50px; height: 28px;
+    border-radius: 14px;
+    background: var(--ln);
+    position: relative;
+    cursor: pointer;
+    border: 0;
+    flex: none;
+    transition: background 0.3s;
+}
+.sw::after {
+    content: "";
+    position: absolute;
+    top: 4px; left: 4px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    transition: left 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.sw[aria-pressed=true] { background: var(--ac); }
+.sw[aria-pressed=true]::after { left: 26px; }
+
+.th, .tr {
+    display: grid;
+    grid-template-columns: 1fr 140px 120px 90px;
+    gap: 16px;
+    align-items: center;
+    padding: 16px;
+    border-radius: 12px;
+    margin-top: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+}
+.th {
+    background: transparent;
+    color: var(--mu);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    padding-bottom: 8px;
+}
+
+.lnk { background: none; border: 0; color: var(--err); cursor: pointer; text-align: left; font-weight: 600; }
+.lnk:hover { text-decoration: underline; }
+
+.av {
+    width: 64px; height: 64px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--ac), var(--neon-blue));
+    display: grid; place-items: center;
+    font-size: 32px;
+    flex: none;
+    color: white;
+    box-shadow: 0 4px 15px var(--ac-glow);
+}
+
+.stars { display: flex; gap: 8px; margin: 12px 0 24px; }
+.star {
+    background: none; border: 0;
+    font-size: 40px;
+    cursor: pointer;
+    color: var(--ln);
+    padding: 0;
+    transition: transform 0.2s, color 0.2s;
+}
+.star:hover { transform: scale(1.2); }
+.star.on { color: #fdcb6e; text-shadow: 0 0 10px rgba(253, 203, 110, 0.5); }
+
+.warn {
+    background: rgba(253, 203, 110, 0.1);
+    border: 1px solid #fdcb6e;
+    color: #d35400;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+input[type=text], select {
+    border: 1px solid var(--ln);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--tx);
+    width: 100%;
+}
+select { max-width: 100%; cursor: pointer; }
+
+#toast {
+    position: fixed;
+    left: 50%; bottom: 30px;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--tx);
+    color: var(--bg);
+    padding: 14px 28px;
+    border-radius: 50px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    z-index: 1000;
+    max-width: 90%;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.free-tag {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--ok); color: #fff;
+    font-size: 11px; font-weight: 800;
+    padding: 4px 10px; border-radius: 20px;
+    z-index: 2; box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    text-transform: uppercase;
+}
+.lang-tag {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(0,0,0,0.6); color: #fff;
+    font-size: 11px; font-weight: 800;
+    padding: 4px 8px; border-radius: 8px;
+    z-index: 2; backdrop-filter: blur(4px);
+}
+
+.preset-btn {
+    border: 2px dashed var(--ln);
+    background: transparent;
+    color: var(--mu);
+}
+.preset-btn.active {
+    border-style: solid;
+    border-color: var(--neon-blue);
+    background: rgba(0, 242, 255, 0.1);
+    color: var(--neon-blue);
+}
+
+.lib-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px;
+    border-bottom: 1px solid var(--ln);
+    transition: background 0.2s;
+}
+.lib-item:hover { background: rgba(255,255,255,0.05); }
+.lib-item:last-child { border-bottom: none; }
+
+.rating-badge {
+    background: rgba(253, 203, 110, 0.2);
+    color: #fdcb6e;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+@media(max-width: 760px) {
+    .hero, .big, .g2, .cols { grid-template-columns: 1fr; }
+    .th { display: none; }
+    .tr { grid-template-columns: 1fr 1fr; }
+    h1 { font-size: 28px; }
+    .bar { padding: 12px 16px; }
+    main { padding: 24px 16px 60px; }
+}
 </style>
 </head>
 <body>
@@ -151,9 +550,8 @@ const G_RAW=[
     {id:35,n:"Deep Rock Galactic",e:"⛏️",g:"Шутер",pl:"PC",p:1099,h:40,co:"онлайн",mtx:0,age:12,m:["Компания","Испытать себя"],t:["шутер","кооператив","гномы"],rq:{cpu:2,gpu:2,ram:8},lang:"ru",genre:"Шутер",nw:1}
 ].map(g=>({...g, hs:genHistory(g.p), st:"Сюжет (демо): здесь показывается синопсис игры «"+g.n+"» со спойлерами."}));
 
-// Добавлено поле ratings для хранения оценок {id: stars}
 const S={user:null,guest:false,owned:[],play:{},ach:[],mood:"Расслабиться",f:{co:false,nm:false,kid:false,h:100,genre:"all",safe:false,evening:false},newOnly:false,seen:[],dis:[],cur:null,gid:1,taste:{},
- wish:[{id:1,on:true},{id:5,on:true},{id:7,on:true},{id:10,on:true}],pc:{cpu:0,gpu:0,ram:0},dark:matchMedia("(prefers-color-scheme: dark)").matches,rated:[],ratings:{},stars:0,more:1,spoil:false,editName:false};
+ wish:[{id:1,on:true},{id:5,on:true},{id:7,on:true},{id:10,on:true}],pc:{cpu:0,gpu:0,ram:0},dark:true,rated:[],ratings:{},stars:0,more:1,spoil:false,editName:false};
 const PK=["user","guest","owned","play","ach","wish","pc","taste","dark","rated","ratings","f"];
 try{Object.assign(S,JSON.parse(localStorage.getItem("nh")||"{}"))}catch(e){}
 const persist=()=>{try{localStorage.setItem("nh",JSON.stringify(Object.fromEntries(PK.map(k=>[k,S[k]]))))}catch(e){}};
@@ -192,18 +590,18 @@ const compat=g=>{
 
 const sim=g=>G_RAW.filter(x=>x.id!=g.id).map(x=>[x,x.t.filter(t=>g.t.includes(t)).length*2+x.m.filter(m=>g.m.includes(m)).length+(x.g==g.g?1:0)]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(a=>a[0]);
 const wAdd=(id,on)=>{const w=S.wish.find(x=>x.id==id);if(w){if(on)w.on=true}else S.wish.push({id,on})};
-const freeBadge=(g)=>g.p===0?'<span class="free-tag">БЕСПЛАТНО</span>':'';
+const freeBadge=(g)=>g.p===0?'<span class="free-tag">FREE</span>':'';
 const langBadge=(g)=>g.lang==='ru'?'<span class="lang-tag">RU</span>':'';
 const getDeal=g=>{
     if(g.p===0) return '';
     const avg=g.hs.reduce((a,b)=>a+b,0)/g.hs.length;
     const diff=Math.round((1-g.p/avg)*100);
-    return diff>10?`Выгода ${diff}%`:'';
+    return diff>10?`-${diff}%`:'';
 };
 
 const V={
-start:()=>`<section class="hero"><div><p class="eb">Добро пожаловать в сервис</p><h1>Найди игру,<br>в которую захочется играть</h1><p class="mu">Подбор компьютерных игр по настроению, предпочтениям и возможностям твоего ПК.</p>
-<div class="row"><button class="btn" data-login="Steam">Войти через Steam</button><button class="btn o" data-login="Epic Games">Войти через Epic Games</button></div><p class="mu" style="margin:10px 0">Или</p><button class="btn o" data-guest>Продолжить без входа</button></div><div><div class="ph">🎮</div><p class="mu c">Гостевой режим доступен без регистрации</p></div></section>`,
+start:()=>`<section class="hero"><div><span class="eb">Добро пожаловать в будущее гейминга</span><h1>Найди игру,<br>в которую захочется играть</h1><p class="mu" style="font-size:18px;margin-bottom:30px">Подбор компьютерных игр по настроению, предпочтениям и возможностям твоего ПК.</p>
+<div class="row"><button class="btn" data-login="Steam">Войти через Steam</button><button class="btn o" data-login="Epic Games">Войти через Epic Games</button></div><p class="mu" style="margin:20px 0">Или</p><button class="btn o" data-guest>Продолжить без входа</button></div><div><div class="ph">🎮</div></div></section>`,
 
 pick:()=>{
     const l=queue().filter(g=>!S.seen.includes(g.id));
@@ -215,16 +613,15 @@ pick:()=>{
     return `<h1>Какое у тебя настроение?</h1><p class="mu">Выбери вариант — мы покажем игру, которая подходит под твой запрос.</p>
 <div class="moods">${MO.map(m=>`<button class="chip ${S.mood==m?"on":""}" data-mood="${m}" aria-pressed="${S.mood==m}">${S.mood==m?"✓ ":""}${m}</button>`).join("")}</div>
 
-<div class="row" style="margin-bottom:20px">
+<div class="row" style="margin-bottom:30px">
     <button class="btn s preset-btn ${S.f.safe?'active':''}" data-preset="safe">🛡️ Безопасный режим</button>
 </div>
 
-${g?`<article class="card big" style="margin:20px auto;max-width:920px"><div class="cv">${freeBadge(g)}${langBadge(g)}${g.e}</div><div><h2 style="margin-top:0"><a href="#game" data-open="${g.id}">${g.n}</a></h2><p class="mu">${g.g} • ${rub(g.p)} ${getDeal(g)?`<span class='ac'>• ${getDeal(g)}</span>`:''} • ${g.pl}</p><p>В среднем ${g.h} ч. Возраст ${g.age}+${g.co?". Кооператив: "+g.co:""}.</p><div class="row"><button class="btn o" data-no="${g.id}">Не подходит</button><button class="btn" data-yes="${g.id}">Нравится</button><button class="btn o s" data-share="${g.id}">Поделиться</button></div></div></article>`
-:`<div class="card c" style="margin:20px auto;max-width:920px"><p>Подходящие игры закончились.</p><div class="row" style="justify-content:center;margin-top:16px"><button class="btn" data-reset-full>Сбросить всё</button></div></div>`}
-<div class="row" style="max-width:920px;margin:auto"><button class="btn o" data-rand>Случайная игра</button><button class="btn ${S.newOnly?"":"o"}" data-new aria-pressed="${S.newOnly}">Новинки недели</button><button class="btn o sp" data-fil>Фильтры${n?" ("+n+")":""}</button></div>`},
+${g?`<article class="card big" style="margin:30px auto;max-width:1000px"><div class="cv">${freeBadge(g)}${langBadge(g)}${g.e}</div><div><h2 style="margin-top:0;font-size:28px"><a href="#game" data-open="${g.id}" style="color:inherit;text-decoration:none">${g.n}</a></h2><p class="mu" style="font-size:16px">${g.g} • ${rub(g.p)} ${getDeal(g)?`<span class='ac' style='font-weight:bold'>${getDeal(g)}</span>`:''} • ${g.pl}</p><p style="margin:16px 0">В среднем ${g.h} ч. Возраст ${g.age}+${g.co?". Кооператив: "+g.co:""}.</p><div class="row"><button class="btn o" data-no="${g.id}">Не подходит</button><button class="btn" data-yes="${g.id}">Нравится</button><button class="btn o s" data-share="${g.id}">Поделиться</button></div></div></article>`
+:`<div class="card c" style="margin:30px auto;max-width:1000px"><p>Подходящие игры закончились.</p><div class="row" style="justify-content:center;margin-top:20px"><button class="btn" data-reset-full>Сбросить всё</button></div></div>`}
+<div class="row" style="max-width:1000px;margin:auto"><button class="btn o" data-rand>Случайная игра</button><button class="btn ${S.newOnly?"":"o"}" data-new aria-pressed="${S.newOnly}">Новинки недели</button><button class="btn o sp" data-fil>Фильтры${n?" ("+n+")":""}</button></div>`},
 
 results:()=>{
-    // Если есть lastLiked, фильтруем список только по похожим играм
     let l = queue();
     if(S.lastLiked) {
         const ref = G_RAW.find(x=>x.id==S.lastLiked);
@@ -234,44 +631,44 @@ results:()=>{
     }
     const list = l.slice(0,6);
     
-    return `<h1>${S.lastLiked ? 'Похожие игры' : 'Твои рекомендации'}</h1><p class="mu">${S.lastLiked ? 'Мы подобрали игры, похожие на ваш выбор.' : 'Игры, подобранные по твоим предпочтениям и оценкам.'}</p>${list.length?`<div class="grid3">${list.map(g=>`<article class="card"><div class="cv wide">${freeBadge(g)}${langBadge(g)}${g.e}</div><h3 style="margin-top:12px">${g.n}</h3><p class="mu">${g.g} • ${rub(g.p)}</p><div class="row"><button class="btn o s" data-open="${g.id}">Открыть</button><button class="btn o s" data-w="${g.id}" data-on="0">${S.wish.some(w=>w.id==g.id)?"В желаемом ✓":"В желаемое"}</button></div></article>`).join("")}</div>`:`<div class="card c"><p>Нет подходящих игр.</p></div>`}<div class="row" style="margin-top:20px"><a class="btn" href="#pick">Продолжить подбор</a></div>`},
+    return `<h1>${S.lastLiked ? 'Похожие игры' : 'Твои рекомендации'}</h1><p class="mu">${S.lastLiked ? 'Мы подобрали игры, похожие на ваш выбор.' : 'Игры, подобранные по твоим предпочтениям и оценкам.'}</p>${list.length?`<div class="grid3">${list.map(g=>`<article class="card"><div class="cv wide">${freeBadge(g)}${langBadge(g)}${g.e}</div><h3 style="margin-top:16px;font-size:18px">${g.n}</h3><p class="mu">${g.g} • ${rub(g.p)}</p><div class="row" style="margin-top:16px"><button class="btn o s" data-open="${g.id}">Открыть</button><button class="btn o s" data-w="${g.id}" data-on="0">${S.wish.some(w=>w.id==g.id)?"В желаемом ✓":"В желаемое"}</button></div></article>`).join("")}</div>`:`<div class="card c"><p>Нет подходящих игр.</p></div>`}<div class="row" style="margin-top:30px"><a class="btn" href="#pick">Продолжить подбор</a></div>`},
 
 game:()=>{const g=G_RAW.find(x=>x.id==S.gid)||G_RAW[0],c=compat(g),w=S.wish.find(x=>x.id==g.id),h=g.hs,mx=Math.max(...h),mn=Math.min(...h),pts=h.map((v,i)=>(10+i*280/(h.length-1)).toFixed(0)+","+(mx==mn?50:70-(v-mn)/(mx-mn)*50).toFixed(0)).join(" ");
 const isOwned = S.owned.includes(g.id);
-return `<p><a href="#pick">← Назад к подбору</a></p><div class="g2"><div class="cv big">${freeBadge(g)}${langBadge(g)}${g.e}</div><div><h1>${g.n}</h1>
-<div class="badge ${c}">${c=="ok"?"✓ Совместимость с ПК":c=="no"?"✕ Ваш ПК не подходит":"Укажите характеристики ПК"}</div>
-<div class="row" style="margin:14px 0"><span class="chip">Время: ${g.h} ч</span><span class="chip">Кооп: ${g.co||"нет"}</span><span class="chip">Возраст: ${g.age}+</span><span class="chip">Язык: ${g.lang.toUpperCase()}</span></div>
-<h3>История цен ${getDeal(g)?`<span class='ac' style='font-size:14px'>(${getDeal(g)})</span>`:''}</h3><div class="card" style="margin-top:8px"><svg viewBox="0 0 300 90" width="100%" role="img" aria-label="График цены"><polyline fill="none" stroke="var(--ac)" stroke-width="2.5" points="${pts}"/></svg><span class="mu">Сейчас: ${rub(g.p)}</span></div>
-<div class="row" style="margin-top:14px">
+return `<p><a href="#pick" style="display:inline-flex;align-items:center;gap:8px;font-weight:600">← Назад к подбору</a></p><div class="g2"><div class="cv big">${freeBadge(g)}${langBadge(g)}${g.e}</div><div><h1 style="font-size:32px">${g.n}</h1>
+<div class="badge ${c}" style="margin-top:10px">${c=="ok"?"✓ Совместимость с ПК":c=="no"?"✕ Ваш ПК не подходит":"Укажите характеристики ПК"}</div>
+<div class="row" style="margin:20px 0"><span class="chip">Время: ${g.h} ч</span><span class="chip">Кооп: ${g.co||"нет"}</span><span class="chip">Возраст: ${g.age}+</span><span class="chip">Язык: ${g.lang.toUpperCase()}</span></div>
+<h3 style="margin-top:24px">История цен ${getDeal(g)?`<span class='ac' style='font-size:14px;margin-left:8px'>${getDeal(g)}</span>`:''}</h3><div class="card" style="margin-top:12px;padding:16px"><svg viewBox="0 0 300 90" width="100%" role="img" aria-label="График цены"><polyline fill="none" stroke="var(--ac)" stroke-width="3" points="${pts}"/></svg><span class="mu" style="display:block;margin-top:8px">Сейчас: ${rub(g.p)}</span></div>
+<div class="row" style="margin-top:24px">
     ${isOwned ? `<button class="btn o" disabled style="opacity:0.5">В библиотеке</button>` : `<button class="btn" data-add-owned="${g.id}">Я прошёл эту игру</button>`}
     <button class="btn o" data-w="${g.id}" data-on="1">${w&&w.on?"✓ Слежу за ценой":"Следить за ценой"}</button>
     <button class="btn o" data-spoil style="border-color:var(--err);color:var(--err)">${S.spoil?"Скрыть сюжет":"⚠ Показать сюжет"}</button>
     <button class="btn o" data-share="${g.id}">Поделиться</button>
 </div>
-${S.spoil?`<div class="warn" style="margin-top:14px"><b>⚠ ОСТОРОЖНО, СПОЙЛЕРЫ!</b><p style="margin-top:8px">${g.st}</p></div>`:`<p class="mu" style="margin-top:14px;padding:12px;background:var(--bg2);border-radius:8px">Описание сюжета скрыто.</p>`}</div></div>
-<h2>Похожие альтернативы</h2><div class="grid">${sim(g).map(x=>`<a class="card row" href="#game" data-open="${x.id}" style="text-decoration:none;color:inherit"><div class="cvs">${x.e}</div><b>${x.n}</b></a>`).join("")}</div>`},
+${S.spoil?`<div class="warn" style="margin-top:20px"><b>⚠ ОСТОРОЖНО, СПОЙЛЕРЫ!</b><p style="margin-top:8px">${g.st}</p></div>`:`<p class="mu" style="margin-top:20px;padding:16px;background:var(--bg2);border-radius:12px">Описание сюжета скрыто.</p>`}</div></div>
+<h2 style="margin-top:40px">Похожие альтернативы</h2><div class="grid">${sim(g).map(x=>`<a class="card row" href="#game" data-open="${x.id}" style="text-decoration:none;color:inherit"><div class="cvs">${x.e}</div><b>${x.n}</b></a>`).join("")}</div>`},
 
-wish:()=>`<h1>Желаемое</h1><p class="mu">Сохранённые игры и уведомления об изменении цены.</p><div class="row" style="margin:10px 0"><button class="btn o s" data-prices>Обновить цены (демо)</button></div>
-${S.wish.length?`<div class="th"><span>Игра</span><span>Цена</span><span>Уведомления</span><span></span></div>${S.wish.map(w=>{const g=G_RAW.find(x=>x.id==w.id),d=g.hs[g.hs.length-1]<g.hs[g.hs.length-2];return `<div class="tr"><div class="row"><div class="cvs">${g.e}</div><div><a href="#game" data-open="${g.id}"><b>${g.n}</b></a><br><small class="${d?"ac":"mu"}">${d?"Цена снизилась":"Без изменений"}</small></div></div><b>${rub(g.p)}</b><button class="sw" data-tw="${g.id}" aria-pressed="${w.on}"></button><button class="lnk" data-rm="${g.id}">Удалить</button></div>`}).join("")}`:`<div class="card c"><p>Список пуст.</p><a class="btn" href="#pick">К подбору</a></div>`}`,
+wish:()=>`<h1>Желаемое</h1><p class="mu">Сохранённые игры и уведомления об изменении цены.</p><div class="row" style="margin:20px 0"><button class="btn o s" data-prices>Обновить цены (демо)</button></div>
+${S.wish.length?`<div class="th"><span>Игра</span><span>Цена</span><span>Уведомления</span><span></span></div>${S.wish.map(w=>{const g=G_RAW.find(x=>x.id==w.id),d=g.hs[g.hs.length-1]<g.hs[g.hs.length-2];return `<div class="tr"><div class="row"><div class="cvs">${g.e}</div><div><a href="#game" data-open="${g.id}" style="font-weight:700;font-size:16px">${g.n}</a><br><small class="${d?"ac":"mu"}" style="font-weight:600">${d?"Цена снизилась":"Без изменений"}</small></div></div><b style="font-size:16px">${rub(g.p)}</b><button class="sw" data-tw="${g.id}" aria-pressed="${w.on}"></button><button class="lnk" data-rm="${g.id}">Удалить</button></div>`}).join("")}`:`<div class="card c"><p>Список пуст.</p><a class="btn" href="#pick">К подбору</a></div>`}`,
 
 filters:()=>`<h1>Фильтры</h1><p class="mu">Уточни параметры поиска.</p>
-<h2>Жанр</h2>
-<div class="row"><button class="chip ${S.f.genre=='all'?'on':''}" data-genre="all">Все</button>${GENRES.map(g=>`<button class="chip ${S.f.genre==g?'on':''}" data-genre="${g}">${g}</button>`).join("")}</div>
-<h2>Параметры</h2>
-<div class="cols">${[["co","Кооператив"],["nm","Без микротранзакций"]].map(([k,n])=>`<div class="card row"><b>${n}</b><button class="sw sp" data-sf="${k}" aria-pressed="${S.f[k]}"></button></div>`).join("")}
+<h2 style="margin-top:30px">Жанр</h2>
+<div class="row" style="margin-top:16px"><button class="chip ${S.f.genre=='all'?'on':''}" data-genre="all">Все</button>${GENRES.map(g=>`<button class="chip ${S.f.genre==g?'on':''}" data-genre="${g}">${g}</button>`).join("")}</div>
+<h2 style="margin-top:30px">Параметры</h2>
+<div class="cols" style="margin-top:16px">${[["co","Кооператив"],["nm","Без микротранзакций"]].map(([k,n])=>`<div class="card row"><b>${n}</b><button class="sw sp" data-sf="${k}" aria-pressed="${S.f[k]}"></button></div>`).join("")}
 <div class="card row ${S.f.kid?'kid-highlight':''}"><b>👶 Детский режим</b><button class="sw sp" data-sf="kid" aria-pressed="${S.f.kid}"></button></div>
 <div class="card row ${S.f.evening?'kid-highlight':''}"><b>🌙 Игра на вечер (<5ч)</b><button class="sw sp" data-sf="evening" aria-pressed="${S.f.evening}"></button></div>
 </div>
-<h3 style="margin-top:26px">Максимальное время прохождения</h3><p class="mu" id="hv">${S.f.h>=100?"Без ограничения":"До "+S.f.h+" ч"}</p><input type="range" min="5" max="100" step="5" value="${S.f.h}" data-h style="width:100%;accent-color:var(--ac)">
-<div class="row" style="justify-content:flex-end;margin-top:24px"><button class="btn o" data-reset>Сбросить</button><button class="btn" data-apply>Применить</button></div>`,
+<h3 style="margin-top:30px">Максимальное время прохождения</h3><p class="mu" id="hv" style="margin-top:8px">${S.f.h>=100?"Без ограничения":"До "+S.f.h+" ч"}</p><input type="range" min="5" max="100" step="5" value="${S.f.h}" data-h style="width:100%;accent-color:var(--ac);height:6px;border-radius:3px;margin-top:12px">
+<div class="row" style="justify-content:flex-end;margin-top:30px"><button class="btn o" data-reset>Сбросить</button><button class="btn" data-apply>Применить</button></div>`,
 
 profile:()=>{const u=S.user;
 const allGamesHtml = G_RAW.map(g => {
     const isOwned = S.owned.includes(g.id);
     return `<div class="lib-item">
-        <div style="display:flex;align-items:center;gap:10px">
-            <div class="cvs" style="width:32px;height:32px;font-size:16px">${g.e}</div>
-            <span>${g.n}</span>
+        <div style="display:flex;align-items:center;gap:12px">
+            <div class="cvs" style="width:36px;height:36px;font-size:18px">${g.e}</div>
+            <span style="font-weight:600">${g.n}</span>
         </div>
         ${isOwned 
             ? `<button class="btn o s" data-remove-owned="${g.id}">Убрать</button>` 
@@ -279,35 +676,34 @@ const allGamesHtml = G_RAW.map(g => {
     </div>`;
 }).join("");
 
-// Блок оценок
 const ratingsHtml = Object.keys(S.ratings).length > 0 
     ? Object.entries(S.ratings).map(([id, stars]) => {
         const g = G_RAW.find(x=>x.id==id);
-        return g ? `<div class="lib-item"><span>${g.e} ${g.n}</span><span class="rating-badge">${'★'.repeat(stars)}</span></div>` : '';
+        return g ? `<div class="lib-item"><span style="font-weight:600">${g.e} ${g.n}</span><span class="rating-badge">${'★'.repeat(stars)}</span></div>` : '';
     }).join("")
-    : `<p class="mu">Вы ещё не оценили ни одну игру.</p>`;
+    : `<p class="mu" style="padding:16px">Вы ещё не оценили ни одну игру.</p>`;
 
 return `<h1>Профиль и настройки</h1><p class="mu">Управление аккаунтом, библиотекой и ПК.</p>
-<div class="card row"><div class="av">${u?"🎮":"?"}</div><div><h3>${u?esc(u.name):"Гость"}</h3><span class="mu">${u?"Аккаунт: "+esc(u.plat):"Не подключён"}</span></div><div class="sp row">${u?`<button class="btn o s" data-edit-name>Сменить имя</button><button class="btn o s" data-out>Выйти</button>`:`<button class="btn s" data-login="Steam">Steam</button>`}</div></div>
+<div class="card row" style="margin-top:24px"><div class="av">${u?"🎮":"?"}</div><div><h3 style="font-size:20px">${u?esc(u.name):"Гость"}</h3><span class="mu">${u?"Аккаунт: "+esc(u.plat):"Не подключён"}</span></div><div class="sp row">${u?`<button class="btn o s" data-edit-name>Сменить имя</button><button class="btn o s" data-out>Выйти</button>`:`<button class="btn s" data-login="Steam">Steam</button>`}</div></div>
 
-<div class="cols" style="margin-top:20px">
+<div class="cols" style="margin-top:30px">
 <section>
-    <h2>Моя библиотека</h2>
-    <div class="card" style="max-height:200px;overflow-y:auto;padding:0;margin-bottom:20px">${allGamesHtml}</div>
+    <h2 style="margin-top:0">Моя библиотека</h2>
+    <div class="card" style="max-height:250px;overflow-y:auto;padding:0;margin-bottom:30px">${allGamesHtml}</div>
     
     <h2>Мои оценки</h2>
-    <div class="card" style="max-height:200px;overflow-y:auto;padding:0">${ratingsHtml}</div>
+    <div class="card" style="max-height:250px;overflow-y:auto;padding:0">${ratingsHtml}</div>
 </section>
 <section>
-    <h2>Характеристики ПК</h2>
-    <div style="display:grid;gap:8px">
-        <label class="card row" style="flex-direction:column;align-items:flex-start"><span style="margin-bottom:4px;font-weight:bold">Процессор</span><select style="width:100%" data-pc="cpu">${HARDWARE.cpu.map(o=>`<option value="${o.v}" ${S.pc.cpu==o.v?"selected":""}>${o.t}</option>`).join("")}</select></label>
-        <label class="card row" style="flex-direction:column;align-items:flex-start"><span style="margin-bottom:4px;font-weight:bold">Видеокарта</span><select style="width:100%" data-pc="gpu">${HARDWARE.gpu.map(o=>`<option value="${o.v}" ${S.pc.gpu==o.v?"selected":""}>${o.t}</option>`).join("")}</select></label>
-        <label class="card row" style="flex-direction:column;align-items:flex-start"><span style="margin-bottom:4px;font-weight:bold">Оперативная память</span><select style="width:100%" data-pc="ram">${HARDWARE.ram.map(o=>`<option value="${o.v}" ${S.pc.ram==o.v?"selected":""}>${o.t}</option>`).join("")}</select></label>
+    <h2 style="margin-top:0">Характеристики ПК</h2>
+    <div style="display:grid;gap:12px">
+        <label class="card row" style="flex-direction:column;align-items:flex-start;padding:16px"><span style="margin-bottom:8px;font-weight:700;color:var(--mu);font-size:14px">Процессор</span><select style="width:100%;padding:10px" data-pc="cpu">${HARDWARE.cpu.map(o=>`<option value="${o.v}" ${S.pc.cpu==o.v?"selected":""}>${o.t}</option>`).join("")}</select></label>
+        <label class="card row" style="flex-direction:column;align-items:flex-start;padding:16px"><span style="margin-bottom:8px;font-weight:700;color:var(--mu);font-size:14px">Видеокарта</span><select style="width:100%;padding:10px" data-pc="gpu">${HARDWARE.gpu.map(o=>`<option value="${o.v}" ${S.pc.gpu==o.v?"selected":""}>${o.t}</option>`).join("")}</select></label>
+        <label class="card row" style="flex-direction:column;align-items:flex-start;padding:16px"><span style="margin-bottom:8px;font-weight:700;color:var(--mu);font-size:14px">Оперативная память</span><select style="width:100%;padding:10px" data-pc="ram">${HARDWARE.ram.map(o=>`<option value="${o.v}" ${S.pc.ram==o.v?"selected":""}>${o.t}</option>`).join("")}</select></label>
     </div>
-    <h2 style="margin-top:20px">Настройки</h2>
-    <div class="card row"><b>Тёмная тема</b><button class="sw sp" data-dark aria-pressed="${S.dark}"></button></div>
-    <button class="btn o" data-rate style="padding:18px;width:100%;margin-top:10px">Оценить пройденную игру</button>
+    <h2 style="margin-top:30px">Настройки</h2>
+    <div class="card row" style="padding:16px"><b>Тёмная тема</b><button class="sw sp" data-dark aria-pressed="${S.dark}"></button></div>
+    <button class="btn o" data-rate style="padding:18px;width:100%;margin-top:16px">Оценить пройденную игру</button>
 </section>
 </div>`},
 
@@ -317,14 +713,14 @@ rate:()=>{
     
     if(!g) {
         return `<h1>Оцени игру</h1><p class="mu">Помоги улучшить рекомендации.</p>
-        <div class="card c">
+        <div class="card c" style="margin-top:30px">
             <p>Пока нечего оценивать. Добавьте игры в свою библиотеку в профиле.</p>
             <a class="btn" href="#profile">В профиль</a>
         </div>`;
     }
 
     return `<h1>Оцени игру</h1><p class="mu">Помоги улучшить рекомендации.</p>
-    <div class="card big"><div class="cv">${g.e}</div><div><h2 style="margin-top:0">${g.n}</h2><p class="mu">Вы добавили эту игру в пройденные</p><h3>Оценка</h3><div class="stars">${[1,2,3,4,5].map(i=>`<button class="star ${i<=S.stars?"on":""}" data-star="${i}">★</button>`).join("")}</div><div class="row">${[[1,"Больше таких"],[0,"Меньше таких"]].map(([v,t])=>`<button class="chip ${S.more==v?"on":""}" data-more="${v}">${t}</button>`).join("")}</div></div></div><div class="row" style="justify-content:flex-end;margin-top:20px"><button class="btn" data-send="${g.id}">Отправить</button></div>`}
+    <div class="card big" style="margin-top:30px"><div class="cv">${g.e}</div><div><h2 style="margin-top:0;font-size:24px">${g.n}</h2><p class="mu">Вы добавили эту игру в пройденные</p><h3 style="margin-top:20px">Оценка</h3><div class="stars">${[1,2,3,4,5].map(i=>`<button class="star ${i<=S.stars?"on":""}" data-star="${i}">★</button>`).join("")}</div><div class="row" style="margin-top:20px">${[[1,"Больше таких"],[0,"Меньше таких"]].map(([v,t])=>`<button class="chip ${S.more==v?"on":""}" data-more="${v}">${t}</button>`).join("")}</div></div></div><div class="row" style="justify-content:flex-end;margin-top:30px"><button class="btn" data-send="${g.id}">Отправить</button></div>`}
 };
 
 const go=h=>{if(location.hash=="#"+h)route();else location.hash=h};
@@ -334,7 +730,7 @@ function route(){let h=location.hash.slice(1);if(!V[h])h=(S.user||S.guest)?"pick
  
  const act=["pick","game","filters","results","rate"].includes(h)?"pick":h;
  $("#nav").innerHTML=[["pick","Подбор"],["wish","Желаемое"],["profile","Профиль"]].map(([k,n])=>`<a href="#${k}" class="${k==act?"on":""}">${n}</a>`).join("");
- $("#authbar").innerHTML=S.user?`<a class="btn o s" href="#profile">${esc(S.user.name)}</a>`:`<a class="btn o s" href="#start">Войти</a>`;
+ $("#authbar").innerHTML=S.user?`<a class="btn o s" href="#profile" style="border-radius:50px;padding:8px 20px">${esc(S.user.name)}</a>`:`<a class="btn o s" href="#start" style="border-radius:50px;padding:8px 20px">Войти</a>`;
  $("#app").innerHTML=V[h]();scrollTo(0,0);persist()}
 function re(){const h=location.hash.slice(1),y=scrollY;document.documentElement.dataset.theme=S.dark?"dark":"light";$("#app").innerHTML=V[V[h]?h:"pick"]();scrollTo(0,y);persist()}
 addEventListener("hashchange",route);
@@ -361,7 +757,8 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
         const newName = prompt("Введите новый никнейм:", S.user.name);
         if(newName !== null && newName.trim() !== "") {
             S.user.name = newName.trim();
-            toast("Имя изменено");
+            toast("Имя успешно изменено");
+            persist();
             return re();
         }
     }
@@ -370,9 +767,9 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
  if(d.yes){
     learn(gm(d.yes),1);
     S.seen.push(+d.yes);
-    S.lastLiked = +d.yes; // Запоминаем для фильтрации
+    S.lastLiked = +d.yes;
     S.cur=null;
-    return go("results"); // Переход на экран результатов с похожими играми
+    return go("results");
  }
  if(d.no){learn(gm(d.no),-1);S.dis.push(+d.no);S.cur=null;return re()}
  if("rand"in d){const l=queue().filter(g=>!S.seen.includes(g.id));if(!l.length)return toast("Нет игр");S.cur=l[Math.floor(Math.random()*l.length)].id;return re()}
@@ -401,7 +798,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
     if(!S.stars)return toast("Поставьте оценку");
     learn(gm(d.send),(S.more?1:-1)*S.stars/2);
     S.rated.push(+d.send);
-    S.ratings[d.send] = S.stars; // Сохраняем оценку
+    S.ratings[d.send] = S.stars;
     S.stars=0;S.more=1;
     toast("Оценка отправлена");
     return go("pick");
