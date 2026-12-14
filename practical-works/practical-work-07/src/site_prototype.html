@@ -8,8 +8,7 @@
 :root{--ac:#3565D8;--tx:#262B36;--mu:#6f7788;--bg:#fff;--bg2:#F6F7FB;--ln:#d9dde7;--sel:#E9EFFD;--on:#fff;--wr:#fff7e0;--ok:#2ecc71;--err:#c0392b}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ac:#7d9cf2;--tx:#e6e9f0;--mu:#9aa3b5;--bg:#171a21;--bg2:#1f232c;--ln:#323847;--sel:#25304d;--on:#0f1522;--wr:#33301f}}
 :root[data-theme="dark"]{--ac:#7d9cf2;--tx:#e6e9f0;--mu:#9aa3b5;--bg:#171a21;--bg2:#1f232c;--ln:#323847;--sel:#25304d;--on:#0f1522;--wr:#33301f}
-:root[data-mood="relax"]{--ac:#27ae60;--bg:#f0fdf4;--bg2:#dcfce7;--sel:#bbf7d0;--tx:#14532d;--mu:#166534;--ln:#86efac}
-:root[data-mood="relax"][data-theme="dark"]{--ac:#4ade80;--bg:#052e16;--bg2:#14532d;--sel:#166534;--tx:#dcfce7;--mu:#86efac;--ln:#22c55e}
+/* Убрана смена цветов для расслабления - оставляем стандартную тему */
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Arial,Helvetica,sans-serif;transition:background .3s,color .3s}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg2)}
@@ -59,6 +58,8 @@ input[type=text],select{border:1px solid var(--ln);background:var(--bg);border-r
 .lang-tag{position:absolute;top:12px;right:12px;background:var(--ac);color:#fff;font-size:12px;font-weight:800;padding:4px 8px;border-radius:8px;z-index:2}
 .preset-btn{border:2px dashed var(--ln);background:transparent;color:var(--tx)}
 .preset-btn.active{border-style:solid;border-color:var(--ac);background:var(--sel);color:var(--ac)}
+.lib-item{display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid var(--ln)}
+.lib-item:last-child{border-bottom:none}
 @media(max-width:760px){.hero,.big,.g2,.cols{grid-template-columns:1fr}.th{display:none}.tr{grid-template-columns:1fr 1fr}h1{font-size:25px}}
 </style>
 </head>
@@ -68,9 +69,8 @@ input[type=text],select{border:1px solid var(--ln);background:var(--bg);border-r
 <div id="toast" role="status"></div>
 <script>
 const MO=["Расслабиться","Испытать себя","Сюжет","Компания"];
-const GENRES=["Экшен","RPG","Стратегия","Симулятор","Головоломка","Хоррор","Инди"];
+const GENRES=["Экшен","RPG","Стратегия","Симулятор","Головоломка","Хоррор","Инди","Шутер","Приключение"];
 
-// Расширенный список комплектующих для реалистичной проверки совместимости
 const HARDWARE = {
     cpu: [
         {v:0, t:"Не выбрано", s:0},
@@ -99,27 +99,26 @@ const HARDWARE = {
 const rub=n=>n?n.toLocaleString("ru-RU")+" ₽":"Бесплатно";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-// Генерация истории цен
 const genHistory=(p)=>{
     if(p===0) return [0,0,0,0,0,0,0];
     let h=[]; let cur=p;
     for(let i=0;i<7;i++){
-        let change = (Math.random()-0.5)*0.4; // +/- 20%
+        let change = (Math.random()-0.5)*0.4;
         let val = Math.round(cur * (1+change)/10)*10;
         if(val<0) val=0;
         h.push(val);
         cur=val;
     }
-    h[6]=p; // Текущая цена всегда последняя
+    h[6]=p;
     return h;
 };
 
-// Большая база игр (25 штук)
+// Расширенная база игр (35 штук)
 const G_RAW=[
     {id:1,n:"Stardew Valley",e:"🌾",g:"Симулятор фермы",pl:"PC",p:480,h:50,co:"локальный и онлайн",mtx:0,age:6,m:["Расслабиться","Компания"],t:["ферма","спокойная"],rq:{cpu:1,gpu:1,ram:4},lang:"ru",genre:"Симулятор"},
     {id:2,n:"Hades",e:"⚔️",g:"Экшен-рогалик",pl:"PC",p:1299,h:22,co:"",mtx:0,age:16,m:["Испытать себя","Сюжет"],t:["экшен","рогалик"],rq:{cpu:2,gpu:2,ram:8},lang:"ru",genre:"Экшен",nw:1},
     {id:3,n:"Portal 2",e:"🌀",g:"Головоломка",pl:"PC",p:399,h:9,co:"локальный и онлайн",mtx:0,age:12,m:["Сюжет","Компания","Расслабиться"],t:["головоломка","сюжет"],rq:{cpu:1,gpu:1,ram:4},lang:"ru",genre:"Головоломка"},
-    {id:4,n:"It Takes Two",e:"🤝",g:"Кооперативное приключение",pl:"PC",p:1999,h:14,co:"локальный и онлайн",mtx:0,age:12,m:["Компания","Сюжет"],t:["кооператив","сюжет"],rq:{cpu:2,gpu:2,ram:8},lang:"ru",genre:"Экшен"},
+    {id:4,n:"It Takes Two",e:"🤝",g:"Кооперативное приключение",pl:"PC",p:1999,h:14,co:"локальный и онлайн",mtx:0,age:12,m:["Компания","Сюжет"],t:["кооператив","сюжет"],rq:{cpu:2,gpu:2,ram:8},lang:"ru",genre:"Приключение"},
     {id:5,n:"Celeste",e:"🏔️",g:"Платформер",pl:"PC",p:699,h:8,co:"",mtx:0,age:12,m:["Испытать себя","Сюжет"],t:["платформер","сложная"],rq:{cpu:1,gpu:1,ram:4},lang:"en",genre:"Инди"},
     {id:6,n:"Disco Elysium",e:"🕵️",g:"RPG",pl:"PC",p:1799,h:25,co:"",mtx:0,age:18,m:["Сюжет"],t:["rpg","сюжет"],rq:{cpu:2,gpu:1,ram:8},lang:"ru",genre:"RPG"},
     {id:7,n:"Dark Souls III",e:"🗡️",g:"Экшен-RPG",pl:"PC",p:2499,h:45,co:"онлайн",mtx:0,age:16,m:["Испытать себя"],t:["экшен","сложная","rpg"],rq:{cpu:2,gpu:2,ram:8},lang:"ru",genre:"RPG"},
@@ -138,14 +137,25 @@ const G_RAW=[
     {id:20,n:"Factorio",e:"🏭",g:"Стратегия",pl:"PC",p:1199,h:80,co:"онлайн",mtx:0,age:12,m:["Испытать себя","Расслабиться"],t:["стратегия","автоматизация"],rq:{cpu:2,gpu:1,ram:8},lang:"ru",genre:"Стратегия"},
     {id:21,n:"Phasmophobia",e:"👻",g:"Хоррор",pl:"PC",p:599,h:20,co:"онлайн",mtx:0,age:16,m:["Компания","Испытать себя"],t:["хоррор","кооператив"],rq:{cpu:2,gpu:2,ram:8},lang:"en",genre:"Хоррор"},
     {id:22,n:"Sims 4",e:"🏠",g:"Симулятор жизни",pl:"PC",p:0,h:100,co:"",mtx:1,age:12,m:["Расслабиться","Сюжет"],t:["симулятор","спокойная"],rq:{cpu:2,gpu:1,ram:8},lang:"ru",genre:"Симулятор"},
-    {id:23,n:"Counter-Strike 2",e:"🔫",g:"Шутер",pl:"PC",p:0,h:50,co:"онлайн",mtx:1,age:16,m:["Испытать себя","Компания"],t:["шутер","соревновательная"],rq:{cpu:2,gpu:2,ram:8},lang:"ru",genre:"Экшен",nw:1},
+    {id:23,n:"Counter-Strike 2",e:"🔫",g:"Шутер",pl:"PC",p:0,h:50,co:"онлайн",mtx:1,age:16,m:["Испытать себя","Компания"],t:["шутер","соревновательная"],rq:{cpu:2,gpu:2,ram:8},lang:"ru",genre:"Шутер",nw:1},
     {id:24,n:"Palworld",e:"🦄",g:"Выживание",pl:"PC",p:1099,h:40,co:"онлайн",mtx:0,age:12,m:["Компания","Расслабиться"],t:["выживание","кооператив"],rq:{cpu:3,gpu:2,ram:16},lang:"en",genre:"Симулятор",nw:1},
-    {id:25,n:"Atomic Heart",e:"🤖",g:"Экшен-RPG",pl:"PC",p:2499,h:25,co:"",mtx:0,age:18,m:["Сюжет","Испытать себя"],t:["экшен","rpg","советское"],rq:{cpu:3,gpu:3,ram:16},lang:"ru",genre:"Экшен"}
+    {id:25,n:"Atomic Heart",e:"🤖",g:"Экшен-RPG",pl:"PC",p:2499,h:25,co:"",mtx:0,age:18,m:["Сюжет","Испытать себя"],t:["экшен","rpg","советское"],rq:{cpu:3,gpu:3,ram:16},lang:"ru",genre:"Экшен"},
+    // Новые игры
+    {id:26,n:"Minecraft",e:"⛏️",g:"Песочница",pl:"PC",p:1690,h:100,co:"онлайн",mtx:0,age:6,m:["Расслабиться","Компания","Сюжет"],t:["песочница","выживание","творчество"],rq:{cpu:2,gpu:1,ram:8},lang:"ru",genre:"Симулятор"},
+    {id:27,n:"GTA V",e:"🚔",g:"Экшен-приключение",pl:"PC",p:1499,h:60,co:"онлайн",mtx:1,age:18,m:["Сюжет","Испытать себя"],t:["экшен","открытый мир","криминал"],rq:{cpu:2,gpu:2,ram:8},lang:"ru",genre:"Экшен"},
+    {id:28,n:"Red Dead Redemption 2",e:"🤠",g:"Экшен-приключение",pl:"PC",p:2499,h:80,co:"",mtx:0,age:18,m:["Сюжет"],t:["вестерн","сюжет","открытый мир"],rq:{cpu:3,gpu:3,ram:12},lang:"ru",genre:"Приключение"},
+    {id:29,n:"Dota 2",e:"🛡️",g:"MOBA",pl:"PC",p:0,h:100,co:"онлайн",mtx:1,age:12,m:["Испытать себя","Компания"],t:["стратегия","соревновательная","сложная"],rq:{cpu:2,gpu:1,ram:8},lang:"ru",genre:"Стратегия"},
+    {id:30,n:"Hollow Knight",e:"🪲",g:"Метроидвания",pl:"PC",p:549,h:30,co:"",mtx:0,age:12,m:["Испытать себя","Сюжет"],t:["платформер","сложная","атмосферная"],rq:{cpu:1,gpu:1,ram:4},lang:"ru",genre:"Инди"},
+    {id:31,n:"Subnautica",e:"🦈",g:"Выживание",pl:"PC",p:999,h:30,co:"",mtx:0,age:12,m:["Сюжет","Испытать себя"],t:["выживание","подводный мир","исследование"],rq:{cpu:2,gpu:2,ram:8},lang:"ru",genre:"Приключение"},
+    {id:32,n:"Euro Truck Simulator 2",e:"🚛",g:"Симулятор",pl:"PC",p:899,h:100,co:"",mtx:0,age:6,m:["Расслабиться"],t:["симулятор","вождение","спокойная"],rq:{cpu:2,gpu:1,ram:8},lang:"ru",genre:"Симулятор"},
+    {id:33,n:"Left 4 Dead 2",e:"🧟‍♂️",g:"Шутер",pl:"PC",p:349,h:20,co:"онлайн",mtx:0,age:18,m:["Компания","Испытать себя"],t:["шутер","кооператив","зомби"],rq:{cpu:1,gpu:1,ram:4},lang:"ru",genre:"Шутер"},
+    {id:34,n:"Undertale",e:"❤️",g:"RPG",pl:"PC",p:499,h:10,co:"",mtx:0,age:12,m:["Сюжет","Расслабиться"],t:["rpg","сюжет","пиксельная"],rq:{cpu:1,gpu:1,ram:4},lang:"ru",genre:"RPG"},
+    {id:35,n:"Deep Rock Galactic",e:"⛏️",g:"Шутер",pl:"PC",p:1099,h:40,co:"онлайн",mtx:0,age:12,m:["Компания","Испытать себя"],t:["шутер","кооператив","гномы"],rq:{cpu:2,gpu:2,ram:8},lang:"ru",genre:"Шутер",nw:1}
 ].map(g=>({...g, hs:genHistory(g.p), st:"Сюжет (демо): здесь показывается синопсис игры «"+g.n+"» со спойлерами."}));
 
-const S={user:null,guest:false,owned:[],play:{},ach:[],mood:"Расслабиться",f:{co:false,nm:false,kid:false,h:100,genre:"all",safe:false,evening:false},newOnly:false,oneADay:false,seen:[],dis:[],cur:null,gid:1,taste:{},
+const S={user:null,guest:false,owned:[],play:{},ach:[],mood:"Расслабиться",f:{co:false,nm:false,kid:false,h:100,genre:"all",safe:false,evening:false},newOnly:false,seen:[],dis:[],cur:null,gid:1,taste:{},
  wish:[{id:1,on:true},{id:5,on:true},{id:7,on:true},{id:10,on:true}],pc:{cpu:0,gpu:0,ram:0},dark:matchMedia("(prefers-color-scheme: dark)").matches,rated:[],stars:0,more:1,spoil:false,editName:false};
-const PK=["user","guest","owned","play","ach","wish","pc","taste","dark","rated","f","oneADay"];
+const PK=["user","guest","owned","play","ach","wish","pc","taste","dark","rated","f"];
 try{Object.assign(S,JSON.parse(localStorage.getItem("nh")||"{}"))}catch(e){}
 const persist=()=>{try{localStorage.setItem("nh",JSON.stringify(Object.fromEntries(PK.map(k=>[k,S[k]]))))}catch(e){}};
 const $=s=>document.querySelector(s);
@@ -170,17 +180,13 @@ const queue=()=>G_RAW.filter(g=>{
 
 const compat=g=>{
     const p=S.pc;
-    // Если характеристики не указаны, считаем что всё ок (unk)
     if(!p.cpu||!p.gpu||!p.ram) return "unk";
-    
     const myCpu = HARDWARE.cpu.find(x=>x.v==p.cpu)?.s || 0;
     const myGpu = HARDWARE.gpu.find(x=>x.v==p.gpu)?.s || 0;
     const myRam = HARDWARE.ram.find(x=>x.v==p.ram)?.s || 0;
-    
     const reqCpu = HARDWARE.cpu.find(x=>x.v==g.rq.cpu)?.s || 0;
     const reqGpu = HARDWARE.gpu.find(x=>x.v==g.rq.gpu)?.s || 0;
     const reqRam = HARDWARE.ram.find(x=>x.v==g.rq.ram)?.s || 0;
-
     if(myCpu>=reqCpu && myGpu>=reqGpu && myRam>=reqRam) return "ok";
     return "no";
 };
@@ -202,35 +208,51 @@ start:()=>`<section class="hero"><div><p class="eb">Добро пожалова�
 
 pick:()=>{
     const l=queue().filter(g=>!S.seen.includes(g.id));
-    const displayList = S.oneADay ? (l.length?[l[0]]:[]) : l;
+    // Логика "Нравится": если нажали нравится, показываем только очень похожие (score > 5), иначе ничего
+    let displayList = l;
+    if(S.lastLiked) {
+        const lastG = G_RAW.find(x=>x.id==S.lastLiked);
+        if(lastG) {
+            displayList = l.filter(g => {
+                const s = score(g);
+                // Очень строгий фильтр для "похожести"
+                return s > 4 && g.genre === lastG.genre; 
+            });
+        }
+        S.lastLiked = null; // Сбрасываем флаг после фильтрации
+    }
+    
     const g=displayList.find(x=>x.id==S.cur)||displayList[0];
     const n=[S.f.co,S.f.nm,S.f.kid,S.f.h<100,S.f.genre!=='all',S.f.safe,S.f.evening].filter(Boolean).length;
     
-    document.documentElement.dataset.mood = S.mood === "Расслабиться" ? "relax" : "default";
+    // Убрана смена темы для расслабления
+    document.documentElement.dataset.mood = "default";
 
     return `<h1>Какое у тебя настроение?</h1><p class="mu">Выбери вариант — мы покажем игру, которая подходит под твой запрос.</p>
 <div class="moods">${MO.map(m=>`<button class="chip ${S.mood==m?"on":""}" data-mood="${m}" aria-pressed="${S.mood==m}">${S.mood==m?"✓ ":""}${m}</button>`).join("")}</div>
 
 <div class="row" style="margin-bottom:20px">
-    <button class="btn s preset-btn ${S.f.evening?'active':''}" data-preset="evening">🌙 Игра на вечер (<5ч)</button>
     <button class="btn s preset-btn ${S.f.safe?'active':''}" data-preset="safe">🛡️ Безопасный режим</button>
-    <label class="chip" style="margin-left:auto"><input type="checkbox" data-one ${S.oneADay?'checked':''}> Одна игра в день</label>
 </div>
 
 ${g?`<article class="card big" style="margin:20px auto;max-width:920px"><div class="cv">${freeBadge(g)}${langBadge(g)}${g.e}</div><div><h2 style="margin-top:0"><a href="#game" data-open="${g.id}">${g.n}</a></h2><p class="mu">${g.g} • ${rub(g.p)} ${getDeal(g)?`<span class='ac'>• ${getDeal(g)}</span>`:''} • ${g.pl}</p><p>В среднем ${g.h} ч. Возраст ${g.age}+${g.co?". Кооператив: "+g.co:""}.</p><div class="row"><button class="btn o" data-no="${g.id}">Не подходит</button><button class="btn" data-yes="${g.id}">Нравится</button><button class="btn o s" data-share="${g.id}">Поделиться</button></div></div></article>`
-:`<div class="card c" style="margin:20px auto;max-width:920px"><p>Подходящие игры закончились.</p><div class="row" style="justify-content:center;margin-top:16px"><button class="btn" data-reset-full>Сбросить всё</button></div></div>`}
+:`<div class="card c" style="margin:20px auto;max-width:920px"><p>${displayList.length===0 && l.length>0 ? "Нет игр, достаточно похожих на ваш выбор. Попробуйте сбросить фильтры или выбрать другое настроение." : "Подходящие игры закончились."}</p><div class="row" style="justify-content:center;margin-top:16px"><button class="btn" data-reset-full>Сбросить всё</button></div></div>`}
 <div class="row" style="max-width:920px;margin:auto"><button class="btn o" data-rand>Случайная игра</button><button class="btn ${S.newOnly?"":"o"}" data-new aria-pressed="${S.newOnly}">Новинки недели</button><button class="btn o sp" data-fil>Фильтры${n?" ("+n+")":""}</button></div>`},
 
 results:()=>{const l=queue().slice(0,6);return `<h1>Твои рекомендации</h1><p class="mu">Игры, подобранные по твоим предпочтениям и оценкам.</p>${l.length?`<div class="grid3">${l.map(g=>`<article class="card"><div class="cv wide">${freeBadge(g)}${langBadge(g)}${g.e}</div><h3 style="margin-top:12px">${g.n}</h3><p class="mu">${g.g} • ${rub(g.p)}</p><div class="row"><button class="btn o s" data-open="${g.id}">Открыть</button><button class="btn o s" data-w="${g.id}" data-on="0">${S.wish.some(w=>w.id==g.id)?"В желаемом ✓":"В желаемое"}</button></div></article>`).join("")}</div>`:`<div class="card c"><p>Нет подходящих игр.</p></div>`}<div class="row" style="margin-top:20px"><a class="btn" href="#pick">Продолжить подбор</a></div>`},
 
 game:()=>{const g=G_RAW.find(x=>x.id==S.gid)||G_RAW[0],c=compat(g),w=S.wish.find(x=>x.id==g.id),h=g.hs,mx=Math.max(...h),mn=Math.min(...h),pts=h.map((v,i)=>(10+i*280/(h.length-1)).toFixed(0)+","+(mx==mn?50:70-(v-mn)/(mx-mn)*50).toFixed(0)).join(" ");
+const isOwned = S.owned.includes(g.id);
 return `<p><a href="#pick">← Назад к подбору</a></p><div class="g2"><div class="cv big">${freeBadge(g)}${langBadge(g)}${g.e}</div><div><h1>${g.n}</h1>
 <div class="badge ${c}">${c=="ok"?"✓ Совместимость с ПК":c=="no"?"✕ Ваш ПК не подходит":"Укажите характеристики ПК"}</div>
 <div class="row" style="margin:14px 0"><span class="chip">Время: ${g.h} ч</span><span class="chip">Кооп: ${g.co||"нет"}</span><span class="chip">Возраст: ${g.age}+</span><span class="chip">Язык: ${g.lang.toUpperCase()}</span></div>
 <h3>История цен ${getDeal(g)?`<span class='ac' style='font-size:14px'>(${getDeal(g)})</span>`:''}</h3><div class="card" style="margin-top:8px"><svg viewBox="0 0 300 90" width="100%" role="img" aria-label="График цены"><polyline fill="none" stroke="var(--ac)" stroke-width="2.5" points="${pts}"/></svg><span class="mu">Сейчас: ${rub(g.p)}</span></div>
-<div class="row" style="margin-top:14px"><button class="btn" data-w="${g.id}" data-on="1">${w&&w.on?"✓ Слежу за ценой":"Следить за ценой"}</button>
-<button class="btn o" data-spoil style="border-color:var(--err);color:var(--err)">${S.spoil?"Скрыть сюжет":"⚠ Показать сюжет"}</button>
-<button class="btn o" data-share="${g.id}">Поделиться</button></div>
+<div class="row" style="margin-top:14px">
+    ${isOwned ? `<button class="btn o" disabled style="opacity:0.5">В библиотеке</button>` : `<button class="btn" data-add-owned="${g.id}">Я прошёл эту игру</button>`}
+    <button class="btn o" data-w="${g.id}" data-on="1">${w&&w.on?"✓ Слежу за ценой":"Следить за ценой"}</button>
+    <button class="btn o" data-spoil style="border-color:var(--err);color:var(--err)">${S.spoil?"Скрыть сюжет":"⚠ Показать сюжет"}</button>
+    <button class="btn o" data-share="${g.id}">Поделиться</button>
+</div>
 ${S.spoil?`<div class="warn" style="margin-top:14px"><b>⚠ ОСТОРОЖНО, СПОЙЛЕРЫ!</b><p style="margin-top:8px">${g.st}</p></div>`:`<p class="mu" style="margin-top:14px;padding:12px;background:var(--bg2);border-radius:8px">Описание сюжета скрыто.</p>`}</div></div>
 <h2>Похожие альтернативы</h2><div class="grid">${sim(g).map(x=>`<a class="card row" href="#game" data-open="${x.id}" style="text-decoration:none;color:inherit"><div class="cvs">${x.e}</div><b>${x.n}</b></a>`).join("")}</div>`},
 
@@ -242,33 +264,72 @@ filters:()=>`<h1>Фильтры</h1><p class="mu">Уточни параметр�
 <div class="row"><button class="chip ${S.f.genre=='all'?'on':''}" data-genre="all">Все</button>${GENRES.map(g=>`<button class="chip ${S.f.genre==g?'on':''}" data-genre="${g}">${g}</button>`).join("")}</div>
 <h2>Параметры</h2>
 <div class="cols">${[["co","Кооператив"],["nm","Без микротранзакций"]].map(([k,n])=>`<div class="card row"><b>${n}</b><button class="sw sp" data-sf="${k}" aria-pressed="${S.f[k]}"></button></div>`).join("")}
-<div class="card row ${S.f.kid?'kid-highlight':''}"><b>👶 Детский режим</b><button class="sw sp" data-sf="kid" aria-pressed="${S.f.kid}"></button></div></div>
+<div class="card row ${S.f.kid?'kid-highlight':''}"><b>👶 Детский режим</b><button class="sw sp" data-sf="kid" aria-pressed="${S.f.kid}"></button></div>
+<div class="card row ${S.f.evening?'kid-highlight':''}"><b>🌙 Игра на вечер (<5ч)</b><button class="sw sp" data-sf="evening" aria-pressed="${S.f.evening}"></button></div>
+</div>
 <h3 style="margin-top:26px">Максимальное время прохождения</h3><p class="mu" id="hv">${S.f.h>=100?"Без ограничения":"До "+S.f.h+" ч"}</p><input type="range" min="5" max="100" step="5" value="${S.f.h}" data-h style="width:100%;accent-color:var(--ac)">
 <div class="row" style="justify-content:flex-end;margin-top:24px"><button class="btn o" data-reset>Сбросить</button><button class="btn" data-apply>Применить</button></div>`,
 
-profile:()=>{const u=S.user;return `<h1>Профиль и настройки</h1><p class="mu">Управление аккаунтом и ПК.</p>
+profile:()=>{const u=S.user;
+// Список всех игр для добавления в "пройденные"
+const allGamesHtml = G_RAW.map(g => {
+    const isOwned = S.owned.includes(g.id);
+    return `<div class="lib-item">
+        <div style="display:flex;align-items:center;gap:10px">
+            <div class="cvs" style="width:32px;height:32px;font-size:16px">${g.e}</div>
+            <span>${g.n}</span>
+        </div>
+        ${isOwned 
+            ? `<button class="btn o s" data-remove-owned="${g.id}">Убрать</button>` 
+            : `<button class="btn s" data-add-owned="${g.id}">Добавить</button>`}
+    </div>`;
+}).join("");
+
+return `<h1>Профиль и настройки</h1><p class="mu">Управление аккаунтом, библиотекой и ПК.</p>
 <div class="card row"><div class="av">${u?"🎮":"?"}</div><div><h3>${u?esc(u.name):"Гость"}</h3><span class="mu">${u?"Аккаунт: "+esc(u.plat):"Не подключён"}</span></div><div class="sp row">${u?`<button class="btn o s" data-out>Выйти</button>`:`<button class="btn s" data-login="Steam">Steam</button>`}</div></div>
-<div class="cols">
-<section><h2>Характеристики ПК (для проверки совместимости)</h2>
-<div style="display:grid;gap:8px">
-    <label class="card row" style="flex-direction:column;align-items:flex-start"><span style="margin-bottom:4px;font-weight:bold">Процессор</span><select style="width:100%" data-pc="cpu">${HARDWARE.cpu.map(o=>`<option value="${o.v}" ${S.pc.cpu==o.v?"selected":""}>${o.t}</option>`).join("")}</select></label>
-    <label class="card row" style="flex-direction:column;align-items:flex-start"><span style="margin-bottom:4px;font-weight:bold">Видеокарта</span><select style="width:100%" data-pc="gpu">${HARDWARE.gpu.map(o=>`<option value="${o.v}" ${S.pc.gpu==o.v?"selected":""}>${o.t}</option>`).join("")}</select></label>
-    <label class="card row" style="flex-direction:column;align-items:flex-start"><span style="margin-bottom:4px;font-weight:bold">Оперативная память</span><select style="width:100%" data-pc="ram">${HARDWARE.ram.map(o=>`<option value="${o.v}" ${S.pc.ram==o.v?"selected":""}>${o.t}</option>`).join("")}</select></label>
-</div>
-<p class="mu" style="font-size:12px;margin-top:8px">Выберите конфигурацию, чтобы видеть метки совместимости в карточках игр.</p>
+
+<div class="cols" style="margin-top:20px">
+<section>
+    <h2>Моя библиотека (Пройденные игры)</h2>
+    <p class="mu" style="font-size:13px;margin-bottom:10px">Добавьте игры, которые вы прошли, чтобы оценить их и улучшить рекомендации.</p>
+    <div class="card" style="max-height:400px;overflow-y:auto;padding:0">
+        ${allGamesHtml}
+    </div>
 </section>
-<section><h2>Настройки</h2><div class="card row"><b>Тёмная тема</b><button class="sw sp" data-dark aria-pressed="${S.dark}"></button></div><button class="btn o" data-rate style="padding:18px;width:100%;margin-top:10px">Оценить игру</button></section>
+<section>
+    <h2>Характеристики ПК</h2>
+    <div style="display:grid;gap:8px">
+        <label class="card row" style="flex-direction:column;align-items:flex-start"><span style="margin-bottom:4px;font-weight:bold">Процессор</span><select style="width:100%" data-pc="cpu">${HARDWARE.cpu.map(o=>`<option value="${o.v}" ${S.pc.cpu==o.v?"selected":""}>${o.t}</option>`).join("")}</select></label>
+        <label class="card row" style="flex-direction:column;align-items:flex-start"><span style="margin-bottom:4px;font-weight:bold">Видеокарта</span><select style="width:100%" data-pc="gpu">${HARDWARE.gpu.map(o=>`<option value="${o.v}" ${S.pc.gpu==o.v?"selected":""}>${o.t}</option>`).join("")}</select></label>
+        <label class="card row" style="flex-direction:column;align-items:flex-start"><span style="margin-bottom:4px;font-weight:bold">Оперативная память</span><select style="width:100%" data-pc="ram">${HARDWARE.ram.map(o=>`<option value="${o.v}" ${S.pc.ram==o.v?"selected":""}>${o.t}</option>`).join("")}</select></label>
+    </div>
+    <h2 style="margin-top:20px">Настройки</h2>
+    <div class="card row"><b>Тёмная тема</b><button class="sw sp" data-dark aria-pressed="${S.dark}"></button></div>
+    <button class="btn o" data-rate style="padding:18px;width:100%;margin-top:10px">Оценить пройденную игру</button>
+</section>
 </div>`},
 
-rate:()=>{const g=G_RAW.find(x=>S.owned.includes(x.id)&&(S.play[x.id]||0)>=2&&!S.rated.includes(x.id));
-return `<h1>Оцени игру</h1><p class="mu">Помоги улучшить рекомендации.</p>${!g?`<div class="card c"><p>Пока нечего оценивать.</p><a class="btn" href="#profile">В профиль</a></div>`:
-`<div class="card big"><div class="cv">${g.e}</div><div><h2 style="margin-top:0">${g.n}</h2><p class="mu">Вы играли ${S.play[g.id]} ч</p><h3>Оценка</h3><div class="stars">${[1,2,3,4,5].map(i=>`<button class="star ${i<=S.stars?"on":""}" data-star="${i}">★</button>`).join("")}</div><div class="row">${[[1,"Больше таких"],[0,"Меньше таких"]].map(([v,t])=>`<button class="chip ${S.more==v?"on":""}" data-more="${v}">${t}</button>`).join("")}</div></div></div><div class="row" style="justify-content:flex-end;margin-top:20px"><button class="btn" data-send="${g.id}">Отправить</button></div>`}`}
+rate:()=>{
+    // Ищем игры, которые в owned, но еще не оценены
+    const availableToRate = G_RAW.filter(g => S.owned.includes(g.id) && !S.rated.includes(g.id));
+    const g = availableToRate[0]; // Берем первую доступную для оценки
+    
+    if(!g) {
+        return `<h1>Оцени игру</h1><p class="mu">Помоги улучшить рекомендации.</p>
+        <div class="card c">
+            <p>Пока нечего оценивать. Добавьте игры в свою библиотеку в профиле.</p>
+            <a class="btn" href="#profile">В профиль</a>
+        </div>`;
+    }
+
+    return `<h1>Оцени игру</h1><p class="mu">Помоги улучшить рекомендации.</p>
+    <div class="card big"><div class="cv">${g.e}</div><div><h2 style="margin-top:0">${g.n}</h2><p class="mu">Вы добавили эту игру в пройденные</p><h3>Оценка</h3><div class="stars">${[1,2,3,4,5].map(i=>`<button class="star ${i<=S.stars?"on":""}" data-star="${i}">★</button>`).join("")}</div><div class="row">${[[1,"Больше таких"],[0,"Меньше таких"]].map(([v,t])=>`<button class="chip ${S.more==v?"on":""}" data-more="${v}">${t}</button>`).join("")}</div></div></div><div class="row" style="justify-content:flex-end;margin-top:20px"><button class="btn" data-send="${g.id}">Отправить</button></div>`}
 };
 
 const go=h=>{if(location.hash=="#"+h)route();else location.hash=h};
 function route(){let h=location.hash.slice(1);if(!V[h])h=(S.user||S.guest)?"pick":"start";
  document.documentElement.dataset.theme=S.dark?"dark":"light";
- if(h!=='pick') document.documentElement.dataset.mood = "default";
+ document.documentElement.dataset.mood = "default"; // Всегда дефолтная тема
  
  const act=["pick","game","filters","results","rate"].includes(h)?"pick":h;
  $("#nav").innerHTML=[["pick","Подбор"],["wish","Желаемое"],["profile","Профиль"]].map(([k,n])=>`<a href="#${k}" class="${k==act?"on":""}">${n}</a>`).join("");
@@ -283,7 +344,13 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
  if("guest"in d){S.guest=true;return go("pick")}
  if("out"in d){S.user=null;S.guest=false;S.owned=[];S.play={};fresh();return go("start")}
  if(d.mood){S.mood=d.mood;fresh();return re()}
- if(d.yes){learn(gm(d.yes),1);S.seen.push(+d.yes);S.cur=null;return go("results")}
+ if(d.yes){
+    learn(gm(d.yes),1);
+    S.seen.push(+d.yes);
+    S.lastLiked = +d.yes; // Запоминаем, что понравилось, для фильтрации
+    S.cur=null;
+    return re(); // Остаемся на странице, но обновляем список
+ }
  if(d.no){learn(gm(d.no),-1);S.dis.push(+d.no);S.cur=null;return re()}
  if("rand"in d){const l=queue().filter(g=>!S.seen.includes(g.id));if(!l.length)return toast("Нет игр");S.cur=l[Math.floor(Math.random()*l.length)].id;return re()}
  if("new"in d){S.newOnly=!S.newOnly;fresh();return re()}
@@ -294,9 +361,14 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
  if(d.tw){const w=S.wish.find(x=>x.id==d.tw);w.on=!w.on;return re()}
  if(d.rm){S.wish=S.wish.filter(x=>x.id!=d.rm);return re()}
  if("prices"in d){const l=S.wish.filter(w=>gm(w.id).p>0);if(!l.length)return toast("Нет платных игр");const w=l[Math.floor(Math.random()*l.length)],g=gm(w.id);g.p=Math.round(g.p*.9/10)*10;g.hs.push(g.p);toast("Цена снизилась: "+g.n);return re()}
- if(d.sf){S.f[d.sf]=!S.f[d.sf];fresh();return re()}
+ if(d.sf){
+    if(d.sf==='evening'){S.f.evening=!S.f.evening; S.f.h=S.f.evening?5:100;}
+    else { S.f[d.sf]=!S.f[d.sf]; }
+    if(d.sf==='safe' && S.f.safe){S.f.kid=true;S.f.nm=true;}
+    fresh();return re();
+ }
  if("reset"in d){S.f={co:false,nm:false,kid:false,h:100,genre:"all",safe:false,evening:false};fresh();return re()}
- if("reset-full"in d){S.f={co:false,nm:false,kid:false,h:100,genre:"all",safe:false,evening:false};S.mood="Расслабиться";S.newOnly=false;S.oneADay=false;fresh();return go("pick")}
+ if("reset-full"in d){S.f={co:false,nm:false,kid:false,h:100,genre:"all",safe:false,evening:false};S.mood="Расслабиться";S.newOnly=false;S.lastLiked=null;fresh();return go("pick")}
  if("apply"in d){fresh();return go("pick")}
  if("dark"in d){S.dark=!S.dark;return re()}
  if("rate"in d)return go("rate");
@@ -304,17 +376,36 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
  if(d.more!=null){S.more=+d.more;return re()}
  if(d.send){if(!S.stars)return toast("Поставьте оценку");learn(gm(d.send),(S.more?1:-1)*S.stars/2);S.rated.push(+d.send);S.stars=0;S.more=1;toast("Оценка отправлена");return go("pick")}
  if(d.preset){
-    if(d.preset==='evening'){S.f.evening=!S.f.evening; S.f.h=S.f.evening?5:100;}
     if(d.preset==='safe'){S.f.safe=!S.f.safe; if(S.f.safe){S.f.kid=true;S.f.nm=true;}}
     fresh();return re();
  }
  if(d.genre){S.f.genre=d.genre;fresh();return re()}
  if(d.share){toast("Ссылка скопирована в буфер обмена!");return}
+ // Добавление в библиотеку
+ if(d.addOwned){
+    const id = +d.addOwned;
+    if(!S.owned.includes(id)){
+        S.owned.push(id);
+        S.play[id] = 10; // Имитируем время игры
+        toast("Игра добавлена в библиотеку. Теперь вы можете её оценить.");
+        persist();
+        return re();
+    }
+ }
+ // Удаление из библиотеки
+ if(d.removeOwned){
+    const id = +d.removeOwned;
+    S.owned = S.owned.filter(x=>x!=id);
+    delete S.play[id];
+    S.rated = S.rated.filter(x=>x!=id);
+    toast("Игра удалена из библиотеки");
+    persist();
+    return re();
+ }
 });
 
 document.addEventListener("change",e=>{const t=e.target;
     if(t.dataset.pc){S.pc[t.dataset.pc]=+t.value;persist()}
-    if("one" in t.dataset){S.oneADay=t.checked;fresh();re()}
 });
 document.addEventListener("input",e=>{const t=e.target;if("h"in t.dataset){S.f.h=+t.value;fresh();$("#hv").textContent=S.f.h>=100?"Без ограничения":"До "+S.f.h+" ч"}});
 route();
