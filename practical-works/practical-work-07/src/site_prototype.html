@@ -6,8 +6,8 @@
 <title>На ходу — подбор игр</title>
 <style>
 :root {
-    /* Новая цветовая схема: Cyberpunk / Neon */
-    --ac: #6C5CE7; /* Основной фиолетовый */
+    /* Светлая тема */
+    --ac: #6C5CE7;
     --ac-glow: rgba(108, 92, 231, 0.4);
     --neon-blue: #00f2ff;
     --neon-pink: #ff0055;
@@ -23,47 +23,47 @@
     --ok: #00b894;
     --err: #d63031;
     
-    /* Glassmorphism variables */
     --card-bg: rgba(255, 255, 255, 0.9);
     --glass-border: rgba(255, 255, 255, 0.2);
 }
 
 @media(prefers-color-scheme:dark) {
     :root:not([data-theme="light"]) {
+        /* Тёмная тема - Исправлен контраст */
         --ac: #a29bfe;
-        --ac-glow: rgba(162, 155, 254, 0.3);
-        --tx: #dfe6e9;
-        --mu: #b2bec3;
-        --bg: #0f0c29; /* Глубокий космос */
+        --ac-glow: rgba(162, 155, 254, 0.4);
+        --tx: #ffffff; /* Белый текст для максимальной читаемости */
+        --mu: #dfe6e9; /* Светло-серый для второстепенного текста */
+        --bg: #0f0c29;
         --bg2: #1e1b4b;
-        --ln: #302b63;
-        --sel: #24243e;
+        --ln: #4834d4; /* Более яркая рамка */
+        --sel: #302b63;
         --on: #0f0c29;
         --wr: #3d3d3d;
         --ok: #55efc4;
         --err: #ff7675;
         
-        --card-bg: rgba(30, 27, 75, 0.7);
-        --glass-border: rgba(255, 255, 255, 0.1);
+        --card-bg: rgba(30, 27, 75, 0.8);
+        --glass-border: rgba(255, 255, 255, 0.15);
     }
 }
 
 :root[data-theme="dark"] {
     --ac: #a29bfe;
-    --ac-glow: rgba(162, 155, 254, 0.3);
-    --tx: #dfe6e9;
-    --mu: #b2bec3;
+    --ac-glow: rgba(162, 155, 254, 0.4);
+    --tx: #ffffff;
+    --mu: #dfe6e9;
     --bg: #0f0c29;
     --bg2: #1e1b4b;
-    --ln: #302b63;
-    --sel: #24243e;
+    --ln: #4834d4;
+    --sel: #302b63;
     --on: #0f0c29;
     --wr: #3d3d3d;
     --ok: #55efc4;
     --err: #ff7675;
     
-    --card-bg: rgba(30, 27, 75, 0.7);
-    --glass-border: rgba(255, 255, 255, 0.1);
+    --card-bg: rgba(30, 27, 75, 0.8);
+    --glass-border: rgba(255, 255, 255, 0.15);
 }
 
 * { box-sizing: border-box; }
@@ -72,24 +72,21 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
 body {
     margin: 0;
     background: var(--bg);
-    background-image: radial-gradient(circle at 10% 20%, rgba(108, 92, 231, 0.1) 0%, transparent 20%),
-                      radial-gradient(circle at 90% 80%, rgba(0, 242, 255, 0.05) 0%, transparent 20%);
+    background-image: radial-gradient(circle at 10% 20%, rgba(108, 92, 231, 0.15) 0%, transparent 20%),
+                      radial-gradient(circle at 90% 80%, rgba(0, 242, 255, 0.1) 0%, transparent 20%);
     color: var(--tx);
     font: 16px/1.6 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     transition: background 0.5s ease, color 0.3s ease;
     min-height: 100vh;
 }
 
-/* Header with Glass Effect */
 header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(var(--bg2), 0.8);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--glass-border);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    background: var(--bg2); /* Убрал прозрачность для лучшей читаемости шапки */
+    border-bottom: 1px solid var(--ln);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 .bar {
@@ -124,7 +121,7 @@ nav a {
     font-weight: 600;
     transition: all 0.3s ease;
 }
-nav a:hover { color: var(--tx); background: var(--glass-border); }
+nav a:hover { color: var(--tx); background: rgba(255,255,255,0.1); }
 nav a.on {
     background: var(--ac);
     color: white;
@@ -137,9 +134,9 @@ main {
     padding: 40px 24px 80px;
 }
 
-h1 { font-size: 36px; line-height: 1.2; margin: 0 0 16px; font-weight: 800; }
+h1 { font-size: 36px; line-height: 1.2; margin: 0 0 16px; font-weight: 800; color: var(--tx); }
 h2 { font-size: 22px; margin: 32px 0 16px; color: var(--ac); }
-h3 { font-size: 16px; margin: 0; font-weight: 700; }
+h3 { font-size: 16px; margin: 0; font-weight: 700; color: var(--tx); }
 
 .mu { color: var(--mu); }
 .ac { color: var(--ac); }
@@ -150,7 +147,6 @@ a:hover { text-decoration: underline; }
 
 .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 
-/* Buttons */
 .btn {
     display: inline-block;
     background: linear-gradient(135deg, var(--ac), #8e44ad);
@@ -179,20 +175,19 @@ a:hover { text-decoration: underline; }
 .btn.o:hover {
     border-color: var(--ac);
     color: var(--ac);
-    background: rgba(108, 92, 231, 0.05);
+    background: rgba(108, 92, 231, 0.1);
 }
 .btn.s { padding: 8px 16px; font-size: 14px; border-radius: 8px; }
 
 :focus-visible { outline: 2px solid var(--neon-blue); outline-offset: 2px; }
 
-/* Cards with Glassmorphism */
 .card {
     border: 1px solid var(--glass-border);
     border-radius: 20px;
     padding: 24px;
     background: var(--card-bg);
     backdrop-filter: blur(10px);
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
     transition: transform 0.3s ease;
 }
 .card:hover { transform: translateY(-5px); }
@@ -213,7 +208,7 @@ a:hover { text-decoration: underline; }
     aspect-ratio: 4/3;
     position: relative;
     overflow: hidden;
-    box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
 }
 .cv.wide { aspect-ratio: 16/9; font-size: 60px; }
 .cv.big { aspect-ratio: 1; font-size: 120px; }
@@ -264,20 +259,27 @@ a:hover { text-decoration: underline; }
 .moods { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0; }
 .chip {
     border: 1px solid var(--ln);
-    background: var(--bg);
+    background: var(--bg2); /* Чуть темнее фона для контраста */
+    color: var(--tx); /* Явный цвет текста */
     border-radius: 50px;
-    padding: 10px 24px;
+    padding: 12px 28px; /* Увеличил padding для удобства */
     cursor: pointer;
     display: inline-block;
-    font-weight: 600;
+    font-weight: 700; /* Жирнее шрифт */
+    font-size: 16px;
     transition: all 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
-.chip:hover { border-color: var(--ac); color: var(--ac); }
+.chip:hover { 
+    border-color: var(--ac); 
+    color: var(--ac); 
+    transform: translateY(-2px);
+}
 .chip.on {
     background: var(--ac);
     border-color: var(--ac);
     color: white;
-    box-shadow: 0 0 15px var(--ac-glow);
+    box-shadow: 0 0 20px var(--ac-glow);
 }
 
 .badge {
@@ -288,8 +290,8 @@ a:hover { text-decoration: underline; }
     font-size: 13px;
     border: 1px solid var(--ln);
 }
-.badge.ok { background: rgba(0, 184, 148, 0.1); border-color: var(--ok); color: var(--ok); }
-.badge.no { background: rgba(214, 48, 49, 0.1); border-color: var(--err); color: var(--err); }
+.badge.ok { background: rgba(0, 184, 148, 0.15); border-color: var(--ok); color: var(--ok); }
+.badge.no { background: rgba(214, 48, 49, 0.15); border-color: var(--err); color: var(--err); }
 
 .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .grid3 { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
@@ -297,7 +299,6 @@ a:hover { text-decoration: underline; }
 .cols { display: grid; gap: 24px; grid-template-columns: 1fr 1fr; align-items: start; }
 .g2 { display: grid; grid-template-columns: minmax(200px, 400px) 1fr; gap: 40px; }
 
-/* Toggle Switch */
 .sw {
     appearance: none;
     width: 50px; height: 28px;
@@ -373,7 +374,7 @@ a:hover { text-decoration: underline; }
 .warn {
     background: rgba(253, 203, 110, 0.1);
     border: 1px solid #fdcb6e;
-    color: #d35400;
+    color: #e1b12c; /* Светлее для тёмной темы */
     padding: 20px;
     border-radius: 12px;
 }
@@ -408,7 +409,7 @@ select { max-width: 100%; cursor: pointer; }
 
 .free-tag {
     position: absolute; top: 12px; left: 12px;
-    background: var(--ok); color: #fff;
+    background: var(--ok); color: #000; /* Чёрный текст на ярком фоне */
     font-size: 11px; font-weight: 800;
     padding: 4px 10px; border-radius: 20px;
     z-index: 2; box-shadow: 0 2px 10px rgba(0,0,0,0.2);
@@ -416,7 +417,7 @@ select { max-width: 100%; cursor: pointer; }
 }
 .lang-tag {
     position: absolute; top: 12px; right: 12px;
-    background: rgba(0,0,0,0.6); color: #fff;
+    background: rgba(0,0,0,0.7); color: #fff;
     font-size: 11px; font-weight: 800;
     padding: 4px 8px; border-radius: 8px;
     z-index: 2; backdrop-filter: blur(4px);
@@ -684,7 +685,7 @@ const ratingsHtml = Object.keys(S.ratings).length > 0
     : `<p class="mu" style="padding:16px">Вы ещё не оценили ни одну игру.</p>`;
 
 return `<h1>Профиль и настройки</h1><p class="mu">Управление аккаунтом, библиотекой и ПК.</p>
-<div class="card row" style="margin-top:24px"><div class="av">${u?"🎮":"?"}</div><div><h3 style="font-size:20px">${u?esc(u.name):"Гость"}</h3><span class="mu">${u?"Аккаунт: "+esc(u.plat):"Не подключён"}</span></div><div class="sp row">${u?`<button class="btn o s" data-edit-name>Сменить имя</button><button class="btn o s" data-out>Выйти</button>`:`<button class="btn s" data-login="Steam">Steam</button>`}</div></div>
+<div class="card row" style="margin-top:24px"><div class="av">${u?"🎮":"?"}</div><div><h3 style="font-size:20px">${u?esc(u.name):"Гость"}</h3><span class="mu">${u?"Аккаунт: "+esc(u.plat):"Не подключён"}</span></div><div class="sp row">${u?`<button class="btn o s" data-action="edit-name">Сменить имя</button><button class="btn o s" data-action="logout">Выйти</button>`:`<button class="btn s" data-login="Steam">Steam</button>`}</div></div>
 
 <div class="cols" style="margin-top:30px">
 <section>
@@ -736,105 +737,162 @@ function re(){const h=location.hash.slice(1),y=scrollY;document.documentElement.
 addEventListener("hashchange",route);
 const fresh=()=>{S.seen=[];S.cur=null};
 
-document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;const d=t.dataset,gm=i=>G_RAW.find(x=>x.id==i);
- if(d.login){
-    const name = prompt("Введите ваш никнейм:", "Игрок " + d.login);
-    if(name !== null) {
-        S.user={name: name.trim() || ("Игрок " + d.login), plat:d.login};
-        S.guest=false;
-        const st=d.login=="Steam";
-        S.owned=st?[2,5,12]:[3,8,19];
-        S.play=st?{2:14,5:1.5,12:5}:{3:6,8:1,19:2};
-        fresh();
-        toast("Добро пожаловать, " + S.user.name);
-        return go("pick");
-    }
- }
- if("guest"in d){S.guest=true;return go("pick")}
- if("out"in d){S.user=null;S.guest=false;S.owned=[];S.play={};fresh();return go("start")}
- if("edit-name" in d){
-    if(S.user) {
-        const newName = prompt("Введите новый никнейм:", S.user.name);
-        if(newName !== null && newName.trim() !== "") {
-            S.user.name = newName.trim();
-            toast("Имя успешно изменено");
-            persist();
-            return re();
+// Глобальный обработчик кликов
+document.addEventListener("click", e => {
+    const t = e.target.closest("button, a");
+    if (!t) return;
+    
+    // Обработка через data-action для надёжности
+    const action = t.dataset.action;
+    const d = t.dataset;
+    const gm = i => G_RAW.find(x => x.id == i);
+
+    if (action === "edit-name") {
+        if (S.user) {
+            const newName = prompt("Введите новый никнейм:", S.user.name);
+            if (newName !== null && newName.trim() !== "") {
+                S.user.name = newName.trim();
+                toast("Имя успешно изменено");
+                persist();
+                re(); // Перерисовываем текущий экран
+            }
         }
+        return;
     }
- }
- if(d.mood){S.mood=d.mood;fresh();return re()}
- if(d.yes){
-    learn(gm(d.yes),1);
-    S.seen.push(+d.yes);
-    S.lastLiked = +d.yes;
-    S.cur=null;
-    return go("results");
- }
- if(d.no){learn(gm(d.no),-1);S.dis.push(+d.no);S.cur=null;return re()}
- if("rand"in d){const l=queue().filter(g=>!S.seen.includes(g.id));if(!l.length)return toast("Нет игр");S.cur=l[Math.floor(Math.random()*l.length)].id;return re()}
- if("new"in d){S.newOnly=!S.newOnly;fresh();return re()}
- if("fil"in d)return go("filters");
- if(d.open!=null){e.preventDefault();S.gid=+d.open;S.spoil=false;return go("game")}
- if(d.w){wAdd(+d.w,d.on==="1");toast(d.on==="1"?"Следим за ценой":"Добавлено в желаемое");return re()}
- if("spoil"in d){S.spoil=!S.spoil;return re()}
- if(d.tw){const w=S.wish.find(x=>x.id==d.tw);w.on=!w.on;return re()}
- if(d.rm){S.wish=S.wish.filter(x=>x.id!=d.rm);return re()}
- if("prices"in d){const l=S.wish.filter(w=>gm(w.id).p>0);if(!l.length)return toast("Нет платных игр");const w=l[Math.floor(Math.random()*l.length)],g=gm(w.id);g.p=Math.round(g.p*.9/10)*10;g.hs.push(g.p);toast("Цена снизилась: "+g.n);return re()}
- if(d.sf){
-    if(d.sf==='evening'){S.f.evening=!S.f.evening; S.f.h=S.f.evening?5:100;}
-    else { S.f[d.sf]=!S.f[d.sf]; }
-    if(d.sf==='safe' && S.f.safe){S.f.kid=true;S.f.nm=true;}
-    fresh();return re();
- }
- if("reset"in d){S.f={co:false,nm:false,kid:false,h:100,genre:"all",safe:false,evening:false};fresh();return re()}
- if("reset-full"in d){S.f={co:false,nm:false,kid:false,h:100,genre:"all",safe:false,evening:false};S.mood="Расслабиться";S.newOnly=false;S.lastLiked=null;fresh();return go("pick")}
- if("apply"in d){fresh();return go("pick")}
- if("dark"in d){S.dark=!S.dark;return re()}
- if("rate"in d)return go("rate");
- if(d.star){S.stars=+d.star;return re()}
- if(d.more!=null){S.more=+d.more;return re()}
- if(d.send){
-    if(!S.stars)return toast("Поставьте оценку");
-    learn(gm(d.send),(S.more?1:-1)*S.stars/2);
-    S.rated.push(+d.send);
-    S.ratings[d.send] = S.stars;
-    S.stars=0;S.more=1;
-    toast("Оценка отправлена");
-    return go("pick");
- }
- if(d.preset){
-    if(d.preset==='safe'){S.f.safe=!S.f.safe; if(S.f.safe){S.f.kid=true;S.f.nm=true;}}
-    fresh();return re();
- }
- if(d.genre){S.f.genre=d.genre;fresh();return re()}
- if(d.share){toast("Ссылка скопирована в буфер обмена!");return}
- if(d.addOwned){
-    const id = +d.addOwned;
-    if(!S.owned.includes(id)){
-        S.owned.push(id);
-        S.play[id] = 10;
-        toast("Игра добавлена в библиотеку.");
+
+    if (action === "logout") {
+        S.user = null;
+        S.guest = false;
+        S.owned = [];
+        S.play = {};
+        fresh();
+        go("start");
+        return;
+    }
+
+    if (d.login) {
+        const name = prompt("Введите ваш никнейм:", "Игрок " + d.login);
+        if (name !== null) {
+            S.user = { name: name.trim() || ("Игрок " + d.login), plat: d.login };
+            S.guest = false;
+            const st = d.login == "Steam";
+            S.owned = st ? [2, 5, 12] : [3, 8, 19];
+            S.play = st ? { 2: 14, 5: 1.5, 12: 5 } : { 3: 6, 8: 1, 19: 2 };
+            fresh();
+            toast("Добро пожаловать, " + S.user.name);
+            go("pick");
+        }
+        return;
+    }
+
+    if ("guest" in d) { S.guest = true; go("pick"); return; }
+    if (d.mood) { S.mood = d.mood; fresh(); re(); return; }
+    
+    if (d.yes) {
+        learn(gm(d.yes), 1);
+        S.seen.push(+d.yes);
+        S.lastLiked = +d.yes;
+        S.cur = null;
+        go("results");
+        return;
+    }
+    
+    if (d.no) { learn(gm(d.no), -1); S.dis.push(+d.no); S.cur = null; re(); return; }
+    if ("rand" in d) { const l = queue().filter(g => !S.seen.includes(g.id)); if (!l.length) return toast("Нет игр"); S.cur = l[Math.floor(Math.random() * l.length)].id; re(); return; }
+    if ("new" in d) { S.newOnly = !S.newOnly; fresh(); re(); return; }
+    if ("fil" in d) { go("filters"); return; }
+    
+    if (d.open != null) { e.preventDefault(); S.gid = +d.open; S.spoil = false; go("game"); return; }
+    if (d.w) { wAdd(+d.w, d.on === "1"); toast(d.on === "1" ? "Следим за ценой" : "Добавлено в желаемое"); re(); return; }
+    if ("spoil" in d) { S.spoil = !S.spoil; re(); return; }
+    if (d.tw) { const w = S.wish.find(x => x.id == d.tw); w.on = !w.on; re(); return; }
+    if (d.rm) { S.wish = S.wish.filter(x => x.id != d.rm); re(); return; }
+    
+    if ("prices" in d) {
+        const l = S.wish.filter(w => gm(w.id).p > 0);
+        if (!l.length) return toast("Нет платных игр");
+        const w = l[Math.floor(Math.random() * l.length)], g = gm(w.id);
+        g.p = Math.round(g.p * .9 / 10) * 10;
+        g.hs.push(g.p);
+        toast("Цена снизилась: " + g.n);
+        re();
+        return;
+    }
+    
+    if (d.sf) {
+        if (d.sf === 'evening') { S.f.evening = !S.f.evening; S.f.h = S.f.evening ? 5 : 100; }
+        else { S.f[d.sf] = !S.f[d.sf]; }
+        if (d.sf === 'safe' && S.f.safe) { S.f.kid = true; S.f.nm = true; }
+        fresh(); re(); return;
+    }
+    
+    if ("reset" in d) { S.f = { co: false, nm: false, kid: false, h: 100, genre: "all", safe: false, evening: false }; fresh(); re(); return; }
+    if ("reset-full" in d) { S.f = { co: false, nm: false, kid: false, h: 100, genre: "all", safe: false, evening: false }; S.mood = "Расслабиться"; S.newOnly = false; S.lastLiked = null; fresh(); go("pick"); return; }
+    if ("apply" in d) { fresh(); go("pick"); return; }
+    if ("dark" in d) { S.dark = !S.dark; re(); return; }
+    if ("rate" in d) { go("rate"); return; }
+    if (d.star) { S.stars = +d.star; re(); return; }
+    if (d.more != null) { S.more = +d.more; re(); return; }
+    
+    if (d.send) {
+        if (!S.stars) return toast("Поставьте оценку");
+        learn(gm(d.send), (S.more ? 1 : -1) * S.stars / 2);
+        S.rated.push(+d.send);
+        S.ratings[d.send] = S.stars;
+        S.stars = 0; S.more = 1;
+        toast("Оценка отправлена");
+        go("pick");
+        return;
+    }
+    
+    if (d.preset) {
+        if (d.preset === 'safe') { S.f.safe = !S.f.safe; if (S.f.safe) { S.f.kid = true; S.f.nm = true; } }
+        fresh(); re(); return;
+    }
+    
+    if (d.genre) { S.f.genre = d.genre; fresh(); re(); return; }
+    if (d.share) { toast("Ссылка скопирована!"); return; }
+    
+    if (d.addOwned) {
+        const id = +d.addOwned;
+        if (!S.owned.includes(id)) {
+            S.owned.push(id);
+            S.play[id] = 10;
+            toast("Игра добавлена в библиотеку.");
+            persist();
+            re();
+        }
+        return;
+    }
+    
+    if (d.removeOwned) {
+        const id = +d.removeOwned;
+        S.owned = S.owned.filter(x => x != id);
+        delete S.play[id];
+        S.rated = S.rated.filter(x => x != id);
+        delete S.ratings[id];
+        toast("Игра удалена из библиотеки");
         persist();
-        return re();
+        re();
+        return;
     }
- }
- if(d.removeOwned){
-    const id = +d.removeOwned;
-    S.owned = S.owned.filter(x=>x!=id);
-    delete S.play[id];
-    S.rated = S.rated.filter(x=>x!=id);
-    delete S.ratings[id];
-    toast("Игра удалена из библиотеки");
-    persist();
-    return re();
- }
 });
 
-document.addEventListener("change",e=>{const t=e.target;
-    if(t.dataset.pc){S.pc[t.dataset.pc]=+t.value;persist()}
+document.addEventListener("change", e => {
+    const t = e.target;
+    if (t.dataset.pc) { S.pc[t.dataset.pc] = +t.value; persist(); }
 });
-document.addEventListener("input",e=>{const t=e.target;if("h"in t.dataset){S.f.h=+t.value;fresh();$("#hv").textContent=S.f.h>=100?"Без ограничения":"До "+S.f.h+" ч"}});
+
+document.addEventListener("input", e => {
+    const t = e.target;
+    if ("h" in t.dataset) {
+        S.f.h = +t.value;
+        fresh();
+        const hv = document.getElementById("hv");
+        if(hv) hv.textContent = S.f.h >= 100 ? "Без ограничения" : "До " + S.f.h + " ч";
+    }
+});
+
 route();
 </script>
 </body>
