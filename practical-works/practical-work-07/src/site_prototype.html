@@ -8,7 +8,6 @@
 :root{--ac:#3565D8;--tx:#262B36;--mu:#6f7788;--bg:#fff;--bg2:#F6F7FB;--ln:#d9dde7;--sel:#E9EFFD;--on:#fff;--wr:#fff7e0;--ok:#2ecc71;--err:#c0392b}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ac:#7d9cf2;--tx:#e6e9f0;--mu:#9aa3b5;--bg:#171a21;--bg2:#1f232c;--ln:#323847;--sel:#25304d;--on:#0f1522;--wr:#33301f}}
 :root[data-theme="dark"]{--ac:#7d9cf2;--tx:#e6e9f0;--mu:#9aa3b5;--bg:#171a21;--bg2:#1f232c;--ln:#323847;--sel:#25304d;--on:#0f1522;--wr:#33301f}
-/* Убрана смена цветов для расслабления - оставляем стандартную тему */
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Arial,Helvetica,sans-serif;transition:background .3s,color .3s}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg2)}
@@ -60,6 +59,7 @@ input[type=text],select{border:1px solid var(--ln);background:var(--bg);border-r
 .preset-btn.active{border-style:solid;border-color:var(--ac);background:var(--sel);color:var(--ac)}
 .lib-item{display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid var(--ln)}
 .lib-item:last-child{border-bottom:none}
+.rating-badge{background:var(--wr);color:#b7791f;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:bold}
 @media(max-width:760px){.hero,.big,.g2,.cols{grid-template-columns:1fr}.th{display:none}.tr{grid-template-columns:1fr 1fr}h1{font-size:25px}}
 </style>
 </head>
@@ -113,7 +113,6 @@ const genHistory=(p)=>{
     return h;
 };
 
-// Расширенная база игр (35 штук)
 const G_RAW=[
     {id:1,n:"Stardew Valley",e:"🌾",g:"Симулятор фермы",pl:"PC",p:480,h:50,co:"локальный и онлайн",mtx:0,age:6,m:["Расслабиться","Компания"],t:["ферма","спокойная"],rq:{cpu:1,gpu:1,ram:4},lang:"ru",genre:"Симулятор"},
     {id:2,n:"Hades",e:"⚔️",g:"Экшен-рогалик",pl:"PC",p:1299,h:22,co:"",mtx:0,age:16,m:["Испытать себя","Сюжет"],t:["экшен","рогалик"],rq:{cpu:2,gpu:2,ram:8},lang:"ru",genre:"Экшен",nw:1},
@@ -140,7 +139,6 @@ const G_RAW=[
     {id:23,n:"Counter-Strike 2",e:"🔫",g:"Шутер",pl:"PC",p:0,h:50,co:"онлайн",mtx:1,age:16,m:["Испытать себя","Компания"],t:["шутер","соревновательная"],rq:{cpu:2,gpu:2,ram:8},lang:"ru",genre:"Шутер",nw:1},
     {id:24,n:"Palworld",e:"🦄",g:"Выживание",pl:"PC",p:1099,h:40,co:"онлайн",mtx:0,age:12,m:["Компания","Расслабиться"],t:["выживание","кооператив"],rq:{cpu:3,gpu:2,ram:16},lang:"en",genre:"Симулятор",nw:1},
     {id:25,n:"Atomic Heart",e:"🤖",g:"Экшен-RPG",pl:"PC",p:2499,h:25,co:"",mtx:0,age:18,m:["Сюжет","Испытать себя"],t:["экшен","rpg","советское"],rq:{cpu:3,gpu:3,ram:16},lang:"ru",genre:"Экшен"},
-    // Новые игры
     {id:26,n:"Minecraft",e:"⛏️",g:"Песочница",pl:"PC",p:1690,h:100,co:"онлайн",mtx:0,age:6,m:["Расслабиться","Компания","Сюжет"],t:["песочница","выживание","творчество"],rq:{cpu:2,gpu:1,ram:8},lang:"ru",genre:"Симулятор"},
     {id:27,n:"GTA V",e:"🚔",g:"Экшен-приключение",pl:"PC",p:1499,h:60,co:"онлайн",mtx:1,age:18,m:["Сюжет","Испытать себя"],t:["экшен","открытый мир","криминал"],rq:{cpu:2,gpu:2,ram:8},lang:"ru",genre:"Экшен"},
     {id:28,n:"Red Dead Redemption 2",e:"🤠",g:"Экшен-приключение",pl:"PC",p:2499,h:80,co:"",mtx:0,age:18,m:["Сюжет"],t:["вестерн","сюжет","открытый мир"],rq:{cpu:3,gpu:3,ram:12},lang:"ru",genre:"Приключение"},
@@ -153,9 +151,10 @@ const G_RAW=[
     {id:35,n:"Deep Rock Galactic",e:"⛏️",g:"Шутер",pl:"PC",p:1099,h:40,co:"онлайн",mtx:0,age:12,m:["Компания","Испытать себя"],t:["шутер","кооператив","гномы"],rq:{cpu:2,gpu:2,ram:8},lang:"ru",genre:"Шутер",nw:1}
 ].map(g=>({...g, hs:genHistory(g.p), st:"Сюжет (демо): здесь показывается синопсис игры «"+g.n+"» со спойлерами."}));
 
+// Добавлено поле ratings для хранения оценок {id: stars}
 const S={user:null,guest:false,owned:[],play:{},ach:[],mood:"Расслабиться",f:{co:false,nm:false,kid:false,h:100,genre:"all",safe:false,evening:false},newOnly:false,seen:[],dis:[],cur:null,gid:1,taste:{},
- wish:[{id:1,on:true},{id:5,on:true},{id:7,on:true},{id:10,on:true}],pc:{cpu:0,gpu:0,ram:0},dark:matchMedia("(prefers-color-scheme: dark)").matches,rated:[],stars:0,more:1,spoil:false,editName:false};
-const PK=["user","guest","owned","play","ach","wish","pc","taste","dark","rated","f"];
+ wish:[{id:1,on:true},{id:5,on:true},{id:7,on:true},{id:10,on:true}],pc:{cpu:0,gpu:0,ram:0},dark:matchMedia("(prefers-color-scheme: dark)").matches,rated:[],ratings:{},stars:0,more:1,spoil:false,editName:false};
+const PK=["user","guest","owned","play","ach","wish","pc","taste","dark","rated","ratings","f"];
 try{Object.assign(S,JSON.parse(localStorage.getItem("nh")||"{}"))}catch(e){}
 const persist=()=>{try{localStorage.setItem("nh",JSON.stringify(Object.fromEntries(PK.map(k=>[k,S[k]]))))}catch(e){}};
 const $=s=>document.querySelector(s);
@@ -208,24 +207,9 @@ start:()=>`<section class="hero"><div><p class="eb">Добро пожалова�
 
 pick:()=>{
     const l=queue().filter(g=>!S.seen.includes(g.id));
-    // Логика "Нравится": если нажали нравится, показываем только очень похожие (score > 5), иначе ничего
-    let displayList = l;
-    if(S.lastLiked) {
-        const lastG = G_RAW.find(x=>x.id==S.lastLiked);
-        if(lastG) {
-            displayList = l.filter(g => {
-                const s = score(g);
-                // Очень строгий фильтр для "похожести"
-                return s > 4 && g.genre === lastG.genre; 
-            });
-        }
-        S.lastLiked = null; // Сбрасываем флаг после фильтрации
-    }
-    
-    const g=displayList.find(x=>x.id==S.cur)||displayList[0];
+    const g=l.find(x=>x.id==S.cur)||l[0];
     const n=[S.f.co,S.f.nm,S.f.kid,S.f.h<100,S.f.genre!=='all',S.f.safe,S.f.evening].filter(Boolean).length;
     
-    // Убрана смена темы для расслабления
     document.documentElement.dataset.mood = "default";
 
     return `<h1>Какое у тебя настроение?</h1><p class="mu">Выбери вариант — мы покажем игру, которая подходит под твой запрос.</p>
@@ -236,10 +220,21 @@ pick:()=>{
 </div>
 
 ${g?`<article class="card big" style="margin:20px auto;max-width:920px"><div class="cv">${freeBadge(g)}${langBadge(g)}${g.e}</div><div><h2 style="margin-top:0"><a href="#game" data-open="${g.id}">${g.n}</a></h2><p class="mu">${g.g} • ${rub(g.p)} ${getDeal(g)?`<span class='ac'>• ${getDeal(g)}</span>`:''} • ${g.pl}</p><p>В среднем ${g.h} ч. Возраст ${g.age}+${g.co?". Кооператив: "+g.co:""}.</p><div class="row"><button class="btn o" data-no="${g.id}">Не подходит</button><button class="btn" data-yes="${g.id}">Нравится</button><button class="btn o s" data-share="${g.id}">Поделиться</button></div></div></article>`
-:`<div class="card c" style="margin:20px auto;max-width:920px"><p>${displayList.length===0 && l.length>0 ? "Нет игр, достаточно похожих на ваш выбор. Попробуйте сбросить фильтры или выбрать другое настроение." : "Подходящие игры закончились."}</p><div class="row" style="justify-content:center;margin-top:16px"><button class="btn" data-reset-full>Сбросить всё</button></div></div>`}
+:`<div class="card c" style="margin:20px auto;max-width:920px"><p>Подходящие игры закончились.</p><div class="row" style="justify-content:center;margin-top:16px"><button class="btn" data-reset-full>Сбросить всё</button></div></div>`}
 <div class="row" style="max-width:920px;margin:auto"><button class="btn o" data-rand>Случайная игра</button><button class="btn ${S.newOnly?"":"o"}" data-new aria-pressed="${S.newOnly}">Новинки недели</button><button class="btn o sp" data-fil>Фильтры${n?" ("+n+")":""}</button></div>`},
 
-results:()=>{const l=queue().slice(0,6);return `<h1>Твои рекомендации</h1><p class="mu">Игры, подобранные по твоим предпочтениям и оценкам.</p>${l.length?`<div class="grid3">${l.map(g=>`<article class="card"><div class="cv wide">${freeBadge(g)}${langBadge(g)}${g.e}</div><h3 style="margin-top:12px">${g.n}</h3><p class="mu">${g.g} • ${rub(g.p)}</p><div class="row"><button class="btn o s" data-open="${g.id}">Открыть</button><button class="btn o s" data-w="${g.id}" data-on="0">${S.wish.some(w=>w.id==g.id)?"В желаемом ✓":"В желаемое"}</button></div></article>`).join("")}</div>`:`<div class="card c"><p>Нет подходящих игр.</p></div>`}<div class="row" style="margin-top:20px"><a class="btn" href="#pick">Продолжить подбор</a></div>`},
+results:()=>{
+    // Если есть lastLiked, фильтруем список только по похожим играм
+    let l = queue();
+    if(S.lastLiked) {
+        const ref = G_RAW.find(x=>x.id==S.lastLiked);
+        if(ref) {
+            l = l.filter(g => g.genre === ref.genre || g.t.some(t => ref.t.includes(t)));
+        }
+    }
+    const list = l.slice(0,6);
+    
+    return `<h1>${S.lastLiked ? 'Похожие игры' : 'Твои рекомендации'}</h1><p class="mu">${S.lastLiked ? 'Мы подобрали игры, похожие на ваш выбор.' : 'Игры, подобранные по твоим предпочтениям и оценкам.'}</p>${list.length?`<div class="grid3">${list.map(g=>`<article class="card"><div class="cv wide">${freeBadge(g)}${langBadge(g)}${g.e}</div><h3 style="margin-top:12px">${g.n}</h3><p class="mu">${g.g} • ${rub(g.p)}</p><div class="row"><button class="btn o s" data-open="${g.id}">Открыть</button><button class="btn o s" data-w="${g.id}" data-on="0">${S.wish.some(w=>w.id==g.id)?"В желаемом ✓":"В желаемое"}</button></div></article>`).join("")}</div>`:`<div class="card c"><p>Нет подходящих игр.</p></div>`}<div class="row" style="margin-top:20px"><a class="btn" href="#pick">Продолжить подбор</a></div>`},
 
 game:()=>{const g=G_RAW.find(x=>x.id==S.gid)||G_RAW[0],c=compat(g),w=S.wish.find(x=>x.id==g.id),h=g.hs,mx=Math.max(...h),mn=Math.min(...h),pts=h.map((v,i)=>(10+i*280/(h.length-1)).toFixed(0)+","+(mx==mn?50:70-(v-mn)/(mx-mn)*50).toFixed(0)).join(" ");
 const isOwned = S.owned.includes(g.id);
@@ -271,7 +266,6 @@ filters:()=>`<h1>Фильтры</h1><p class="mu">Уточни параметр�
 <div class="row" style="justify-content:flex-end;margin-top:24px"><button class="btn o" data-reset>Сбросить</button><button class="btn" data-apply>Применить</button></div>`,
 
 profile:()=>{const u=S.user;
-// Список всех игр для добавления в "пройденные"
 const allGamesHtml = G_RAW.map(g => {
     const isOwned = S.owned.includes(g.id);
     return `<div class="lib-item">
@@ -285,16 +279,24 @@ const allGamesHtml = G_RAW.map(g => {
     </div>`;
 }).join("");
 
+// Блок оценок
+const ratingsHtml = Object.keys(S.ratings).length > 0 
+    ? Object.entries(S.ratings).map(([id, stars]) => {
+        const g = G_RAW.find(x=>x.id==id);
+        return g ? `<div class="lib-item"><span>${g.e} ${g.n}</span><span class="rating-badge">${'★'.repeat(stars)}</span></div>` : '';
+    }).join("")
+    : `<p class="mu">Вы ещё не оценили ни одну игру.</p>`;
+
 return `<h1>Профиль и настройки</h1><p class="mu">Управление аккаунтом, библиотекой и ПК.</p>
-<div class="card row"><div class="av">${u?"🎮":"?"}</div><div><h3>${u?esc(u.name):"Гость"}</h3><span class="mu">${u?"Аккаунт: "+esc(u.plat):"Не подключён"}</span></div><div class="sp row">${u?`<button class="btn o s" data-out>Выйти</button>`:`<button class="btn s" data-login="Steam">Steam</button>`}</div></div>
+<div class="card row"><div class="av">${u?"🎮":"?"}</div><div><h3>${u?esc(u.name):"Гость"}</h3><span class="mu">${u?"Аккаунт: "+esc(u.plat):"Не подключён"}</span></div><div class="sp row">${u?`<button class="btn o s" data-edit-name>Сменить имя</button><button class="btn o s" data-out>Выйти</button>`:`<button class="btn s" data-login="Steam">Steam</button>`}</div></div>
 
 <div class="cols" style="margin-top:20px">
 <section>
-    <h2>Моя библиотека (Пройденные игры)</h2>
-    <p class="mu" style="font-size:13px;margin-bottom:10px">Добавьте игры, которые вы прошли, чтобы оценить их и улучшить рекомендации.</p>
-    <div class="card" style="max-height:400px;overflow-y:auto;padding:0">
-        ${allGamesHtml}
-    </div>
+    <h2>Моя библиотека</h2>
+    <div class="card" style="max-height:200px;overflow-y:auto;padding:0;margin-bottom:20px">${allGamesHtml}</div>
+    
+    <h2>Мои оценки</h2>
+    <div class="card" style="max-height:200px;overflow-y:auto;padding:0">${ratingsHtml}</div>
 </section>
 <section>
     <h2>Характеристики ПК</h2>
@@ -310,9 +312,8 @@ return `<h1>Профиль и настройки</h1><p class="mu">Управл�
 </div>`},
 
 rate:()=>{
-    // Ищем игры, которые в owned, но еще не оценены
     const availableToRate = G_RAW.filter(g => S.owned.includes(g.id) && !S.rated.includes(g.id));
-    const g = availableToRate[0]; // Берем первую доступную для оценки
+    const g = availableToRate[0];
     
     if(!g) {
         return `<h1>Оцени игру</h1><p class="mu">Помоги улучшить рекомендации.</p>
@@ -329,7 +330,7 @@ rate:()=>{
 const go=h=>{if(location.hash=="#"+h)route();else location.hash=h};
 function route(){let h=location.hash.slice(1);if(!V[h])h=(S.user||S.guest)?"pick":"start";
  document.documentElement.dataset.theme=S.dark?"dark":"light";
- document.documentElement.dataset.mood = "default"; // Всегда дефолтная тема
+ document.documentElement.dataset.mood = "default";
  
  const act=["pick","game","filters","results","rate"].includes(h)?"pick":h;
  $("#nav").innerHTML=[["pick","Подбор"],["wish","Желаемое"],["profile","Профиль"]].map(([k,n])=>`<a href="#${k}" class="${k==act?"on":""}">${n}</a>`).join("");
@@ -340,16 +341,38 @@ addEventListener("hashchange",route);
 const fresh=()=>{S.seen=[];S.cur=null};
 
 document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;const d=t.dataset,gm=i=>G_RAW.find(x=>x.id==i);
- if(d.login){S.user={name:"Игрок "+d.login,plat:d.login};S.guest=false;const st=d.login=="Steam";S.owned=st?[2,5,12]:[3,8,19];S.play=st?{2:14,5:1.5,12:5}:{3:6,8:1,19:2};fresh();toast("Аккаунт подключён");return go("pick")}
+ if(d.login){
+    const name = prompt("Введите ваш никнейм:", "Игрок " + d.login);
+    if(name !== null) {
+        S.user={name: name.trim() || ("Игрок " + d.login), plat:d.login};
+        S.guest=false;
+        const st=d.login=="Steam";
+        S.owned=st?[2,5,12]:[3,8,19];
+        S.play=st?{2:14,5:1.5,12:5}:{3:6,8:1,19:2};
+        fresh();
+        toast("Добро пожаловать, " + S.user.name);
+        return go("pick");
+    }
+ }
  if("guest"in d){S.guest=true;return go("pick")}
  if("out"in d){S.user=null;S.guest=false;S.owned=[];S.play={};fresh();return go("start")}
+ if("edit-name" in d){
+    if(S.user) {
+        const newName = prompt("Введите новый никнейм:", S.user.name);
+        if(newName !== null && newName.trim() !== "") {
+            S.user.name = newName.trim();
+            toast("Имя изменено");
+            return re();
+        }
+    }
+ }
  if(d.mood){S.mood=d.mood;fresh();return re()}
  if(d.yes){
     learn(gm(d.yes),1);
     S.seen.push(+d.yes);
-    S.lastLiked = +d.yes; // Запоминаем, что понравилось, для фильтрации
+    S.lastLiked = +d.yes; // Запоминаем для фильтрации
     S.cur=null;
-    return re(); // Остаемся на странице, но обновляем список
+    return go("results"); // Переход на экран результатов с похожими играми
  }
  if(d.no){learn(gm(d.no),-1);S.dis.push(+d.no);S.cur=null;return re()}
  if("rand"in d){const l=queue().filter(g=>!S.seen.includes(g.id));if(!l.length)return toast("Нет игр");S.cur=l[Math.floor(Math.random()*l.length)].id;return re()}
@@ -374,30 +397,37 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
  if("rate"in d)return go("rate");
  if(d.star){S.stars=+d.star;return re()}
  if(d.more!=null){S.more=+d.more;return re()}
- if(d.send){if(!S.stars)return toast("Поставьте оценку");learn(gm(d.send),(S.more?1:-1)*S.stars/2);S.rated.push(+d.send);S.stars=0;S.more=1;toast("Оценка отправлена");return go("pick")}
+ if(d.send){
+    if(!S.stars)return toast("Поставьте оценку");
+    learn(gm(d.send),(S.more?1:-1)*S.stars/2);
+    S.rated.push(+d.send);
+    S.ratings[d.send] = S.stars; // Сохраняем оценку
+    S.stars=0;S.more=1;
+    toast("Оценка отправлена");
+    return go("pick");
+ }
  if(d.preset){
     if(d.preset==='safe'){S.f.safe=!S.f.safe; if(S.f.safe){S.f.kid=true;S.f.nm=true;}}
     fresh();return re();
  }
  if(d.genre){S.f.genre=d.genre;fresh();return re()}
  if(d.share){toast("Ссылка скопирована в буфер обмена!");return}
- // Добавление в библиотеку
  if(d.addOwned){
     const id = +d.addOwned;
     if(!S.owned.includes(id)){
         S.owned.push(id);
-        S.play[id] = 10; // Имитируем время игры
-        toast("Игра добавлена в библиотеку. Теперь вы можете её оценить.");
+        S.play[id] = 10;
+        toast("Игра добавлена в библиотеку.");
         persist();
         return re();
     }
  }
- // Удаление из библиотеки
  if(d.removeOwned){
     const id = +d.removeOwned;
     S.owned = S.owned.filter(x=>x!=id);
     delete S.play[id];
     S.rated = S.rated.filter(x=>x!=id);
+    delete S.ratings[id];
     toast("Игра удалена из библиотеки");
     persist();
     return re();
