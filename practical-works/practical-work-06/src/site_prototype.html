@@ -80,11 +80,11 @@ const G=[
 {id:11,n:"Sea of Stars",e:"🌊",g:"Ролевая игра",pl:"PC",p:2199,h:30,co:"",mtx:0,age:6,m:["Сюжет","Расслабиться"],t:["rpg","сюжет","спокойная"],rq:[1,1,4],nw:1}
 ].map(g=>({...g,hs:(g.id%2?F1:F2).map((k,i)=>i==6?g.p:Math.round(g.p*k/10)*10),st:"Сюжет (демо): здесь показывается синопсис игры «"+g.n+"» со спойлерами. Он скрыт, пока вы сами не решите его открыть."}));
 
-// Убран массив ach из состояния S
+// Убран массив ach из состояния S, так как достижения больше не нужны
 const S={user:null,guest:false,owned:[],play:{},mood:"Расслабиться",f:{co:false,nm:false,kid:false,h:100},newOnly:false,seen:[],dis:[],cur:null,gid:1,taste:{},
  wish:[{id:1,on:true},{id:5,on:true},{id:7,on:true},{id:10,on:true}],pc:{cpu:0,gpu:0,ram:0},dark:matchMedia("(prefers-color-scheme: dark)").matches,rated:[],stars:0,more:1,spoil:false};
  
-// Убран ach из сохраняемых полей
+// Убран "ach" из сохраняемых полей
 const PK=["user","guest","owned","play","wish","pc","taste","dark","rated"];
 try{Object.assign(S,JSON.parse(localStorage.getItem("nh")||"{}"))}catch(e){}
 const persist=()=>{try{localStorage.setItem("nh",JSON.stringify(Object.fromEntries(PK.map(k=>[k,S[k]]))))}catch(e){}};
@@ -98,7 +98,7 @@ const compat=g=>{const p=S.pc;if(!p.cpu||!p.gpu||!p.ram)return"unk";return p.cpu
 const sim=g=>G.filter(x=>x.id!=g.id).map(x=>[x,x.t.filter(t=>g.t.includes(t)).length*2+x.m.filter(m=>g.m.includes(m)).length+(x.g==g.g?1:0)]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(a=>a[0]);
 const wAdd=(id,on)=>{const w=S.wish.find(x=>x.id==id);if(w){if(on)w.on=true}else S.wish.push({id,on})};
 
-// Вспомогательная функция для красивого имени аккаунта
+// Вспомогательная функция для получения красивого имени аккаунта
 const getAccountName = (plat) => plat ? `Аккаунт ${plat}` : "Гость";
 
 const V={
@@ -134,7 +134,7 @@ ${S.f.kid?`<p class="mu">Детский режим показывает толь
 
 profile:()=>{
     const u=S.user;
-    // Используем getAccountName для отображения
+    // Используем функцию getAccountName для отображения "Аккаунт Steam" вместо ника
     const displayName = u ? getAccountName(u.plat) : "Гость";
     
     return `<h1>Профиль и настройки</h1><p class="mu">Управление аккаунтом, характеристиками компьютера и параметрами сервиса.</p>
@@ -145,11 +145,13 @@ profile:()=>{
         <span class="mu">${u?"Подключённый аккаунт: "+esc(u.plat):"Аккаунт не подключён"}</span>
     </div>
     <div class="sp row">
-        ${u?`<button class="btn o s" data-out>Выйти</button>`:`<button class="btn s" data-login="Steam">Steam</button><button class="btn o s" data-login="Epic Games">Epic Games</button>`}
+        ${u ? `<button class="btn o s" data-out>Выйти</button>` : `<button class="btn s" data-login="Steam">Steam</button><button class="btn o s" data-login="Epic Games">Epic Games</button>`}
     </div>
 </div>
 
 <div class="cols">
+    <!-- Блок достижений полностью удалён -->
+    
     <section>
         <h2>Характеристики ПК</h2>
         <div style="display:grid;gap:8px">
@@ -175,33 +177,32 @@ function route(){let h=location.hash.slice(1);if(!V[h])h=(S.user||S.guest)?"pick
  const act=["pick","game","filters","results","rate"].includes(h)?"pick":h;
  $("#nav").innerHTML=[["pick","Подбор"],["wish","Желаемое"],["profile","Профиль"]].map(([k,n])=>`<a href="#${k}" class="${k==act?"on":""}">${n}</a>`).join("");
  
- // В шапке тоже используем getAccountName
+ // В шапке тоже показываем "Аккаунт Steam" вместо ника
  const headerName = S.user ? getAccountName(S.user.plat) : "Войти";
  $("#authbar").innerHTML=S.user?`<a class="btn o s" href="#profile">${headerName}</a>`:`<a class="btn o s" href="#start">Войти</a>`;
  
  $("#app").innerHTML=V[h]();scrollTo(0,0);persist()}
+ 
 function re(){const h=location.hash.slice(1),y=scrollY;document.documentElement.dataset.theme=S.dark?"dark":"light";$("#app").innerHTML=V[V[h]?h:"pick"]();scrollTo(0,y);persist()}
 addEventListener("hashchange",route);
 const fresh=()=>{S.seen=[];S.cur=null};
 
 document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;const d=t.dataset,gm=i=>G.find(x=>x.id==i);
  if(d.login){
-    // Имя больше не генерируется как "Игрок...", платформу сохраняем
+    // При входе сохраняем платформу, имя генерируется автоматически как "Аккаунт [Platform]"
     S.user={plat:d.login}; 
     S.guest=false;
     const st=d.login=="Steam";
     S.owned=st?[2,5]:[3,8];
     S.play=st?{2:14,5:1.5}:{3:6,8:1};
-    // Убрано добавление достижений
+    // S.ach удалён
     fresh();
     toast("Аккаунт подключён: библиотека импортирована");
     return go("pick")
  }
  if("guest"in d){S.guest=true;return go("pick")}
- if("out"in d){
-    S.user=null;S.guest=false;S.owned=[];S.play={};
-    fresh();return go("start")
- }
+ if("out"in d){S.user=null;S.guest=false;S.owned=[];S.play={};fresh();return go("start")}
+ // Логика редактирования имени ("edit") удалена
  if(d.mood){S.mood=d.mood;fresh();return re()}
  if(d.yes){learn(gm(d.yes),1);S.seen.push(+d.yes);S.cur=null;return go("results")}
  if(d.no){learn(gm(d.no),-1);S.dis.push(+d.no);S.cur=null;return re()}
@@ -221,11 +222,11 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
  if("rate"in d)return go("rate");
  if(d.star){S.stars=+d.star;return re()}
  if(d.more!=null){S.more=+d.more;return re()}
- if(d.send){if(!S.stars)return toast("Сначала поставьте оценку");learn(gm(d.send),(S.more?1:-1)*S.stars/2);S.rated.push(+d.send);S.stars=0;S.more=1;toast("Оценка отправлена — рекомендации обновлены");return go("pick")}
-});
-
+ if(d.send){if(!S.stars)return toast("Сначала поставьте оценку");learn(gm(d.send),(S.more?1:-1)*S.stars/2);S.rated.push(+d.send);S.stars=0;S.more=1;toast("Оценка отправлена — рекомендации обновлены");return go("pick")}});
+ 
 document.addEventListener("change",e=>{const t=e.target;if(t.dataset.pc){S.pc[t.dataset.pc]=+t.value;persist()}});
 document.addEventListener("input",e=>{const t=e.target;if("h"in t.dataset){S.f.h=+t.value;fresh();$("#hv").textContent=S.f.h>=100?"Без ограничения":"До "+S.f.h+" ч"}});
+// Обработчик submit для формы смены имени удалён
 route();
 </script>
 </body>
