@@ -50,7 +50,7 @@ h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:19px;margin:28px 0
 .av{width:56px;height:56px;border-radius:12px;background:var(--sel);display:grid;place-items:center;font-size:26px;flex:none}
 .stars{display:flex;gap:6px;margin:8px 0 18px}.star{background:none;border:0;font-size:36px;cursor:pointer;color:var(--ln);padding:0 4px}.star.on{color:var(--ac)}
 .warn{background:var(--wr);border-color:#e0b84a}
-input[type=text],select{border:1px solid var(--ln);background:var(--bg);border-radius:8px;padding:8px 10px}select{max-width:62%}
+input[type=text],select{border:1px solid var(--ln);background:var(--bg);border-radius:8px;padding:8px 10px}select{max-width:60%}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90%}
 #toast.show{opacity:1}
 @media(max-width:760px){.hero,.big,.g2,.cols{grid-template-columns:1fr}.th{display:none}.tr{grid-template-columns:1fr 1fr}h1{font-size:25px}}
@@ -62,28 +62,25 @@ input[type=text],select{border:1px solid var(--ln);background:var(--bg);border-r
 <div id="toast" role="status"></div>
 <script>
 const MO=["Расслабиться","Испытать себя","Сюжет","Компания"];
-const CPUS=[["Не указано",0],["Intel Core i3-10100",1],["AMD Ryzen 3 3100",1],["Intel Core i5-10400",2],["AMD Ryzen 5 3600",2],["Intel Core i5-12400F",2],["Intel Core i7-12700",3],["AMD Ryzen 7 5800X",3],["AMD Ryzen 7 7800X3D",3]];
-const GPUS=[["Не указано",0],["NVIDIA GeForce GTX 1050 Ti",1],["NVIDIA GeForce GTX 1650",1],["AMD Radeon RX 580",1],["NVIDIA GeForce GTX 1660 Super",2],["NVIDIA GeForce RTX 3060",2],["AMD Radeon RX 6600",2],["NVIDIA GeForce RTX 4060",2],["NVIDIA GeForce RTX 3070",3],["NVIDIA GeForce RTX 4070",3],["AMD Radeon RX 6800 XT",3]];
-const tier=(L,n)=>(L.find(x=>x[0]==n)||[0,0])[1];
-const RM=[[0,"Не указано"],[4,"4 ГБ"],[8,"8 ГБ"],[16,"16 ГБ"],[32,"32 ГБ"]];
+const CP=[[0,"Не указано"],[1,"Начальный"],[2,"Средний"],[3,"Мощный"]],RM=[[0,"Не указано"],[4,"4 ГБ"],[8,"8 ГБ"],[16,"16 ГБ"],[32,"32 ГБ"]];
 const rub=n=>n?n.toLocaleString("ru-RU")+" ₽":"Бесплатно";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const F1=[1,1,1.1,1.1,1.25,1.25,1],F2=[1.1,1.1,1,1,1,1,1];
 const G=[
 {id:1,n:"Stardew Valley",e:"🌾",g:"Симулятор фермы",pl:"PC",p:480,h:50,co:"локальный и онлайн",mtx:0,age:6,m:["Расслабиться","Компания"],t:["ферма","спокойная"],rq:[1,1,4]},
-{id:2,n:"Hades",e:"⚔️",g:"Экшен-рогалик",pl:"PC",p:1299,h:22,co:"",mtx:0,age:16,m:["Испытать себя","Сюжет"],t:["экшен","рогалик"],rq:[1,1,8]},
+{id:2,n:"Hades",e:"⚔️",g:"Экшен-рогалик",pl:"PC",p:1299,h:22,co:"",mtx:0,age:16,m:["Испытать себя","Сюжет"],t:["экшен","рогалик"],rq:[2,2,8]},
 {id:3,n:"Portal 2",e:"🌀",g:"Головоломка",pl:"PC",p:399,h:9,co:"локальный и онлайн",mtx:0,age:12,m:["Сюжет","Компания","Расслабиться"],t:["головоломка","сюжет"],rq:[1,1,4]},
 {id:4,n:"It Takes Two",e:"🤝",g:"Кооперативное приключение",pl:"PC",p:1999,h:14,co:"локальный и онлайн",mtx:0,age:12,m:["Компания","Сюжет"],t:["кооператив","сюжет"],rq:[2,2,8]},
 {id:5,n:"Celeste",e:"🏔️",g:"Платформер",pl:"PC",p:699,h:8,co:"",mtx:0,age:12,m:["Испытать себя","Сюжет"],t:["платформер","сложная"],rq:[1,1,4]},
-{id:6,n:"Disco Elysium",e:"🕵️",g:"RPG",pl:"PC",p:1799,h:25,co:"",mtx:0,age:18,m:["Сюжет"],t:["rpg","сюжет"],rq:[1,1,8]},
-{id:7,n:"Dark Souls III",e:"🗡️",g:"Экшен-RPG",pl:"PC",p:2499,h:45,co:"онлайн",mtx:0,age:16,m:["Испытать себя"],t:["экшен","сложная","rpg"],rq:[2,2,8]},
+{id:6,n:"Disco Elysium",e:"🕵️",g:"RPG",pl:"PC",p:1799,h:25,co:"",mtx:0,age:18,m:["Сюжет"],t:["rpg","сюжет"],rq:[2,1,8]},
+{id:7,n:"Dark Souls III",e:"🗡️",g:"Экшен-RPG",pl:"PC",p:2499,h:45,co:"онлайн",mtx:0,age:16,m:["Испытать себя"],t:["экшен","сложная","rpg"],rq:[3,3,16]},
 {id:8,n:"Overcooked! 2",e:"🍳",g:"Аркада",pl:"PC",p:899,h:10,co:"локальный и онлайн",mtx:0,age:6,m:["Компания","Расслабиться"],t:["кооператив","аркада"],rq:[1,1,4],nw:1},
 {id:9,n:"Terraria",e:"🧱",g:"Песочница",pl:"PC",p:349,h:60,co:"локальный и онлайн",mtx:0,age:12,m:["Расслабиться","Компания"],t:["песочница","кооператив","спокойная"],rq:[1,1,4]},
-{id:10,n:"Rocket League",e:"🚗",g:"Спортивная аркада",pl:"PC",p:0,h:30,co:"локальный и онлайн",mtx:1,age:6,m:["Компания","Испытать себя"],t:["спорт","кооператив"],rq:[1,1,8]},
+{id:10,n:"Rocket League",e:"🚗",g:"Спортивная аркада",pl:"PC",p:0,h:30,co:"локальный и онлайн",mtx:1,age:6,m:["Компания","Испытать себя"],t:["спорт","кооператив"],rq:[2,2,8]},
 {id:11,n:"Sea of Stars",e:"🌊",g:"Ролевая игра",pl:"PC",p:2199,h:30,co:"",mtx:0,age:6,m:["Сюжет","Расслабиться"],t:["rpg","сюжет","спокойная"],rq:[1,1,4],nw:1}
 ].map(g=>({...g,hs:(g.id%2?F1:F2).map((k,i)=>i==6?g.p:Math.round(g.p*k/10)*10),st:"Сюжет (демо): здесь показывается синопсис игры «"+g.n+"» со спойлерами. Он скрыт, пока вы сами не решите его открыть."}));
 const S={user:null,guest:false,owned:[],play:{},ach:[],mood:"Расслабиться",f:{co:false,nm:false,kid:false,h:100},newOnly:false,seen:[],dis:[],cur:null,gid:1,taste:{},
- wish:[{id:1,on:true},{id:5,on:true},{id:7,on:true},{id:10,on:true}],pc:{cpu:"Не указано",gpu:"Не указано",ram:0},dark:matchMedia("(prefers-color-scheme: dark)").matches,rated:[],stars:0,more:1,spoil:false,editName:false};
+ wish:[{id:1,on:true},{id:5,on:true},{id:7,on:true},{id:10,on:true}],pc:{cpu:0,gpu:0,ram:0},dark:matchMedia("(prefers-color-scheme: dark)").matches,rated:[],stars:0,more:1,spoil:false,editName:false};
 const PK=["user","guest","owned","play","ach","wish","pc","taste","dark","rated"];
 try{Object.assign(S,JSON.parse(localStorage.getItem("nh")||"{}"))}catch(e){}
 const persist=()=>{try{localStorage.setItem("nh",JSON.stringify(Object.fromEntries(PK.map(k=>[k,S[k]]))))}catch(e){}};
@@ -93,7 +90,7 @@ const tg=g=>g.t.concat(g.g);
 const learn=(g,w)=>tg(g).forEach(t=>S.taste[t]=(S.taste[t]||0)+w);
 const score=g=>tg(g).reduce((s,t)=>s+(S.taste[t]||0),0)+(g.m.includes(S.mood)?2:0);
 const queue=()=>G.filter(g=>!S.owned.includes(g.id)&&!S.dis.includes(g.id)&&(!S.mood||g.m.includes(S.mood))&&(!S.f.co||g.co)&&(!S.f.nm||!g.mtx)&&(!S.f.kid||g.age<=12)&&g.h<=S.f.h&&(!S.newOnly||g.nw)).sort((a,b)=>score(b)-score(a));
-const compat=g=>{const p=S.pc,c=tier(CPUS,p.cpu),v=tier(GPUS,p.gpu);if(!c||!v||!p.ram)return"unk";return c>=g.rq[0]&&v>=g.rq[1]&&p.ram>=g.rq[2]?"ok":"no"};
+const compat=g=>{const p=S.pc;if(!p.cpu||!p.gpu||!p.ram)return"unk";return p.cpu>=g.rq[0]&&p.gpu>=g.rq[1]&&p.ram>=g.rq[2]?"ok":"no"};
 const sim=g=>G.filter(x=>x.id!=g.id).map(x=>[x,x.t.filter(t=>g.t.includes(t)).length*2+x.m.filter(m=>g.m.includes(m)).length+(x.g==g.g?1:0)]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(a=>a[0]);
 const wAdd=(id,on)=>{const w=S.wish.find(x=>x.id==id);if(w){if(on)w.on=true}else S.wish.push({id,on})};
 const V={
@@ -125,7 +122,7 @@ profile:()=>{const u=S.user;return `<h1>Профиль и настройки</h1
 <div class="card row"><div class="av">${u?"🎮":"?"}</div><div><h3>${u?esc(u.name):"Гость"}</h3><span class="mu">${u?"Подключённый аккаунт: "+esc(u.plat):"Аккаунт не подключён"}</span></div><div class="sp row">${u?`<button class="btn o s" data-edit>Изменить данные</button><button class="btn o s" data-out>Выйти</button>`:`<button class="btn s" data-login="Steam">Steam</button><button class="btn o s" data-login="Epic Games">Epic Games</button>`}</div></div>
 ${S.editName&&u?`<form data-nm class="card row" style="margin-top:10px"><input type="text" name="n" value="${esc(u.name)}" aria-label="Имя пользователя"><button class="btn s">Сохранить</button></form>`:""}
 <div class="cols"><section><h2>Достижения</h2><div class="card">${u&&S.ach.length?S.ach.map(a=>`<p style="margin:4px 0">🏆 ${esc(a)}</p>`).join("")+`<p class="mu">Библиотека: ${S.owned.length} игр импортировано</p>`:`<p class="mu">Синхронизированный прогресс из игровой платформы появится после входа через Steam или Epic Games.</p>`}</div></section>
-<section><h2>Характеристики ПК</h2><div style="display:grid;gap:8px">${[["cpu","Процессор",CPUS],["gpu","Видеокарта",GPUS],["ram","Оперативная память",RM]].map(([k,n,o])=>`<label class="card row"><span>${n}</span><select class="sp" data-pc="${k}">${o.map(x=>{const v=x[0],t=k=="ram"?x[1]:x[0];return `<option value="${v}" ${S.pc[k]==v?"selected":""}>${t}</option>`}).join("")}</select></label>`).join("")}</div></section></div>
+<section><h2>Характеристики ПК</h2><div style="display:grid;gap:8px">${[["cpu","Процессор",CP],["gpu","Видеокарта",CP],["ram","Оперативная память",RM]].map(([k,n,o])=>`<label class="card row"><span>${n}</span><select class="sp" data-pc="${k}">${o.map(([v,t])=>`<option value="${v}" ${S.pc[k]==v?"selected":""}>${t}</option>`).join("")}</select></label>`).join("")}</div></section></div>
 <h2>Настройки</h2><div class="cols"><div class="card row"><b>Тёмная тема</b><button class="sw sp" data-dark aria-pressed="${S.dark}" aria-label="Тёмная тема"></button></div><button class="btn o" data-rate style="padding:18px">Оценить пройденную игру</button></div>`},
 rate:()=>{const g=G.find(x=>S.owned.includes(x.id)&&(S.play[x.id]||0)>=2&&!S.rated.includes(x.id));
 return `<h1>Оцени игру</h1><p class="mu">Оценка появляется после двух часов игрового времени и помогает улучшить рекомендации.</p>${!g?`<div class="card c"><p>Пока нечего оценивать. Подключите Steam или Epic Games и наиграйте в игру хотя бы 2 часа.</p><a class="btn" href="#profile">В профиль</a></div>`:
@@ -166,7 +163,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t
  if(d.star){S.stars=+d.star;return re()}
  if(d.more!=null){S.more=+d.more;return re()}
  if(d.send){if(!S.stars)return toast("Сначала поставьте оценку");learn(gm(d.send),(S.more?1:-1)*S.stars/2);S.rated.push(+d.send);S.stars=0;S.more=1;toast("Оценка отправлена — рекомендации обновлены");return go("pick")}});
-document.addEventListener("change",e=>{const t=e.target;if(t.dataset.pc){const k=t.dataset.pc;S.pc[k]=k=="ram"?+t.value:t.value;persist()}});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.pc){S.pc[t.dataset.pc]=+t.value;persist()}});
 document.addEventListener("input",e=>{const t=e.target;if("h"in t.dataset){S.f.h=+t.value;fresh();$("#hv").textContent=S.f.h>=100?"Без ограничения":"До "+S.f.h+" ч"}});
 document.addEventListener("submit",e=>{e.preventDefault();const f=e.target;if("nm"in f.dataset){const n=f.elements.n.value.trim();if(n)S.user.name=n;S.editName=false;re()}});
 route();
